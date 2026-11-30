@@ -37,16 +37,26 @@ dev = [
 [project.scripts]
 sdcsim = "sdc.sdcsim:main"
 
-analysis-energy-ensemble-53 = "analysis.energy_ensemble_01:main"
-analysis-energy-ensemble-35 = "analysis.energy_ensemble_02:main"
-analysis-energy-ensemble-53-separate = "analysis.energy_ensemble_03:main"
-analysis-energy-ensemble-35-separate = "analysis.energy_ensemble_04:main"
 
-analysis-energy-stability = "analysis.energy_stability_01:main"
-analysis-energy-stability-rc = "analysis.energy_stability_02:main"
+analysis-dna-ensemble-53-data01 = "analysis.dna.ensemble.energy_01:main"
+analysis-dna-ensemble-35-data01 = "analysis.dna.ensemble.energy_02:main"
+analysis-dna-ensemble-53-data02 = "analysis.dna.ensemble.energy_03:main"
+analysis-dna-ensemble-35-data02 = "analysis.dna.ensemble.energy_04:main"
 
-analysis-energy-ordered = "analysis.energy_ordered_01:main"
-analysis-energy-raw = "analysis.energy_raw_01:main"
+analysis-dna-energy-53-data01 = "analysis.dna.energy.energy_01:main"
+analysis-dna-energy-35-data01 = "analysis.dna.energy.energy_02:main"
+analysis-dna-energy-53-data02 = "analysis.dna.energy.energy_03:main"
+analysis-dna-energy-35-data02 = "analysis.dna.energy.energy_04:main"
+
+analysis-dna-raw-53-data01 = "analysis.dna.raw.energy_01:main"
+analysis-dna-raw-35-data01 = "analysis.dna.raw.energy_02:main"
+analysis-dna-raw-53-data02 = "analysis.dna.raw.energy_03:main"
+analysis-dna-raw-35-data02 = "analysis.dna.raw.energy_04:main"
+
+analysis-dna-stability-53-data01 = "analysis.dna.stability.energy_01:main"
+analysis-dna-stability-35-data01 = "analysis.dna.stability.energy_02:main"
+analysis-dna-stability-53-data02 = "analysis.dna.stability.energy_03:main"
+analysis-dna-stability-35-data02 = "analysis.dna.stability.energy_04:main"
 
 
 
