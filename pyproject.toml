@@ -38,6 +38,11 @@ dev = [
 sdcsim = "sdc.sdcsim:main"
 
 
+seqgen-preprocess = "seqgen.preprocess:main"
+seqgen-generate = "seqgen.generate:main"
+
+
+
 analysis-dna-ensemble-53-data01 = "analysis.dna.ensemble.energy_01:main"
 analysis-dna-ensemble-35-data01 = "analysis.dna.ensemble.energy_02:main"
 analysis-dna-ensemble-53-data02 = "analysis.dna.ensemble.energy_03:main"
