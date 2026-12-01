@@ -4,10 +4,10 @@ from typing import List
 import numpy as np
 
 
-def minimum_coins(coins: List[int], amount: int):
+def minimum_coins(coins: List[int], amount: int) -> int:
     count = len(coins)
 
-    dp = np.zeros((count + 1, amount + 1), dtype=object)
+    dp = np.zeros((count + 1, amount + 1), dtype = object)
     dp[0, 1:] = float("inf")
 
     for i in range(1, count + 1):
@@ -26,7 +26,7 @@ def minimum_coins(coins: List[int], amount: int):
     return dp[count, amount] if dp[count, amount] != float("inf") else -1
 
 
-def print_result(coins: List[int], amount: int):
+def print_result(coins: List[int], amount: int) -> None:
     joined = ", ".join(str(c) for c in coins)
     print(f"\t{joined:>10}\t{amount:>5}\t{minimum_coins(coins, amount):>5}")
 
@@ -42,4 +42,5 @@ def main() -> None:
     print_result([25, 10, 5], 30)
     print_result([2, 3, 5, 6], 10)
     print_result([9, 6, 5, 1], 19)
+
     print("\n")

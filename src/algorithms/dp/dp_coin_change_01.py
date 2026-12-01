@@ -4,10 +4,10 @@ from typing import List
 import numpy as np
 
 
-def count_ways(coins: List[int], total: int):
+def count_ways(coins: List[int], total: int) -> int:
     count = len(coins)
 
-    dp = np.zeros((count + 1, total + 1), dtype=object)
+    dp = np.zeros((count + 1, total + 1), dtype = object)
     dp[0, 0] = 1
 
     for i in range(1, count + 1):
@@ -22,7 +22,7 @@ def count_ways(coins: List[int], total: int):
     return dp[count, total]
 
 
-def print_result(coins: List[int], total: int):
+def print_result(coins: List[int], total: int) -> None:
     joined = ", ".join(str(c) for c in coins)
     print(f"\t{joined:>10}\t{total:>5}\t{count_ways(coins, total):>4}")
 
@@ -38,4 +38,5 @@ def main() -> None:
     print_result([25, 10, 5], 30)
     print_result([2, 3, 5, 6], 10)
     print_result([9, 6, 5, 1], 19)
+
     print("\n")
