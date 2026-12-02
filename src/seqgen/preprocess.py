@@ -16,7 +16,7 @@ def main() -> None:
     sdna += sdna[:size]
 
     print("\n")
-    print("\tPreprocessing Data for Sequence Designer")
+    print("\tSequence Designer - Preprocessing Data")
     print("\n")
 
     print()
