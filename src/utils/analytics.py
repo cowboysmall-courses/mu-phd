@@ -2,7 +2,7 @@
 
 from nupack import Model, structure_energy, pfunc, mfe
 
-from typing import List, Tuple
+from typing import List
 
 
 def free_energy(S1: str, S2: str, T: float) -> float:
