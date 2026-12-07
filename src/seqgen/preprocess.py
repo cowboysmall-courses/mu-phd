@@ -1,10 +1,10 @@
 
+from statistics import mean, median, stdev, variance
+
 from utils.analytics import free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 
-from seqgen.data import write_data
-
-from statistics import mean, median, stdev, variance
+from seqgen.data import create_filesystem, write_data
 
 
 def main() -> None:
@@ -50,4 +50,5 @@ def main() -> None:
     print(f"\t\t     Variance: {variance(snrg):>10.4f}")
     print("\n")
 
+    create_filesystem()
     write_data(sorted(data, key = lambda x: x[0]), "m13_energy")
