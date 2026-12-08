@@ -1,6 +1,6 @@
 
 from sdc.scaffold import Scaffold
-from sdc.tile import Tile
+from sdc.tile import NullTile, Tile
 
 
 from typing import Dict, List, Tuple
@@ -166,10 +166,13 @@ class TileBuilder:
 
             Returns
             -------
-            Scaffold
+            Tile
                 the next tile
 
         """
+        if self.strand == "" or self.layout == (0, 0, 0):
+            return NullTile(self.layer)
+
         assert self._count < self.concentration
 
         strand = self.strand.replace(" ", "")
