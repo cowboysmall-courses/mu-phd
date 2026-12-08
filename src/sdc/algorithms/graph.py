@@ -1,6 +1,6 @@
 
-from sdc.gibbs import gibbs_m_pa, gibbs_rl_pa, gibbs_assoc
-from sdc.tile import Tile, NullTile
+from sdc.thermodynamics.energy import delta_G_m_pa, delta_G_rl_pa, delta_G_assoc
+from sdc.domain.tile import Tile, NullTile
 
 from collections import defaultdict
 
@@ -28,14 +28,14 @@ class SDCGraph:
 
         # preprocess the node / edge weights
         for v in self._processed_tileset[0]:
-            self._node_weights[v] = gibbs_m_pa(v)
+            self._node_weights[v] = delta_G_m_pa(v)
             self._nodes.append(v)
 
         for l in range(1, len(self._processed_tileset)):
             for u in self._processed_tileset[l - 1]:
                 for v in self._processed_tileset[l]:
-                    self._edge_weights[u][v] = gibbs_rl_pa(u, v)
-                    self._node_weights[v]    = gibbs_m_pa(v)
+                    self._edge_weights[u][v] = delta_G_rl_pa(u, v)
+                    self._node_weights[v]    = delta_G_m_pa(v)
                     self._nodes.append(v)
 
 
@@ -93,7 +93,7 @@ class SDCGraph:
             V = pred[V]
 
             E += self.get_node_weight(V, T)
-            E += gibbs_assoc(T)
+            E += delta_G_assoc(T)
 
             P.append(V)
 
@@ -121,7 +121,7 @@ class SDCGraph:
 
         for i in range(N):
             E += self.get_node_weight(tiles[i], T)
-            E += gibbs_assoc(T)
+            E += delta_G_assoc(T)
 
         for i in range(1, N):
             E += self.get_edge_weight(tiles[i - 1], tiles[i], T)

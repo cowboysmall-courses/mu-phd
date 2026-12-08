@@ -1,5 +1,5 @@
 
-from sdc.tile import Tile, NullTile
+from sdc.domain.tile import Tile, NullTile
 
 from typing import Dict, List
 

@@ -1,5 +1,5 @@
 
-from sdc.builders import TileBuilder
+from sdc.domain.builders import TileBuilder
 
 
 def test_equality():

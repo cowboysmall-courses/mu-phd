@@ -10,7 +10,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 0,
@@ -22,7 +22,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -36,7 +36,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 1,
@@ -48,7 +48,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -62,7 +62,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 2,
@@ -74,7 +74,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -88,7 +88,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 3,
@@ -100,7 +100,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -114,7 +114,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 4,
@@ -126,7 +126,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -140,7 +140,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 5,
@@ -152,7 +152,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -166,7 +166,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 6,
@@ -178,7 +178,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -192,7 +192,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 7,
@@ -204,7 +204,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -218,7 +218,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 8,
@@ -230,7 +230,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -244,7 +244,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 9,
@@ -256,7 +256,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -270,7 +270,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 10,
@@ -282,7 +282,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -296,7 +296,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 11,
@@ -308,7 +308,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ]
 ]

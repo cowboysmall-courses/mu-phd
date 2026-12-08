@@ -1,7 +1,7 @@
 
-from sdc.builders import TileBuilder
-from sdc.files import read_sdc_tileset
-from sdc.graph import SDCGraph
+from sdc.algorithms.graph import SDCGraph
+from sdc.domain.builders import TileBuilder
+from sdc.utils.files import read_sdc_tileset
 
 import math
 
@@ -36,6 +36,7 @@ TK  = TileBuilder(11, "TCTTTCCAAGCC ATTAGAGAGTACCTTTAATTGCTC", (12, 24, 0)).buil
 
 
 
+
 def test_minimum_free_energy__bitcopy_4pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos.json")]
     mfe, path = SDCGraph(tileset).minimum_free_energy(TA0, 273.15 + 37)
@@ -47,7 +48,6 @@ def test_minimum_free_energy__bitcopy_4pos_1():
     mfe, path = SDCGraph(tileset).minimum_free_energy(TA1, 273.15 + 37)
     assert math.isclose(mfe, -152.103, abs_tol = 0.001)
     assert path == [TA1, TB1, TC1, TD]
-
 
 
 def test_minimum_free_energy__bitcopy_11pos_0():
@@ -64,6 +64,7 @@ def test_minimum_free_energy__bitcopy_11pos_1():
 
 
 
+
 def test_free_energy_of_configuration__bitcopy_4pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos.json")]
     E = SDCGraph(tileset).free_energy_of_configuration((1, 1, 1, 1), 273.15 + 37)
@@ -73,7 +74,6 @@ def test_free_energy_of_configuration__bitcopy_4pos_1():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos.json")]
     E = SDCGraph(tileset).free_energy_of_configuration((2, 2, 2, 2), 273.15 + 37)
     assert math.isclose(E, -152.103, abs_tol = 0.001)
-
 
 
 def test_free_energy_of_tiles__bitcopy_4pos_0():

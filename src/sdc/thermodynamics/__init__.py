@@ -1,4 +1,7 @@
 
+import math
+
+
 # Avogadro Constant
 N_A = 6.02214076e23
 
@@ -57,4 +60,48 @@ ATTA = {("A", "T"), ("T", "A")}
 INIT = (0.2, -5.7)
 SYMC = (0,   -1.4)
 TATP = (2.2,  6.9)
+
+
+
+
+def beta(T: float) -> float:
+    """
+
+        calculate the value of Beta
+
+        Parameters
+        ----------
+        T: float
+            the temperature in Kelvin
+
+        Returns
+        -------
+        float
+            the value of Beta
+
+    """
+    return 1 / (R_j * T)
+
+
+
+
+def mu(C: int, T: float) -> float:
+    """
+
+        calculate the Chemical Potential of a tile
+
+        Parameters
+        ----------
+        C: int
+            the tile concentration
+        T: float
+            the temperature in Kelvin
+
+        Returns
+        -------
+        float
+            the Chemical Potential of a tile
+
+    """
+    return (R_j * T) * math.log(C / u_0)
 

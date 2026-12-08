@@ -3,8 +3,8 @@ from utils.simulations import Simulation, SimulationException
 
 from typing import Callable, Dict, Generator, List, Tuple
 
-from sdc.scaffold import Scaffold
-from sdc.tile import Tile
+from sdc.domain.scaffold import Scaffold
+from sdc.domain.tile import Tile
 
 
 class SDCSimulation(Simulation):

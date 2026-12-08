@@ -1,6 +1,7 @@
 
-from sdc.gibbs import gibbs_m, gibbs_rl, gibbs_assoc, beta
-from sdc.tile import Tile
+from sdc.domain.tile import Tile
+from sdc.thermodynamics import beta
+from sdc.thermodynamics.energy import delta_G_m, delta_G_rl, delta_G_assoc
 
 from typing import Dict, List, Tuple
 
@@ -35,7 +36,7 @@ def partition_function(tiles: List[List[Tile]], T: float) -> float:
     Z_prev: List[float] = [0] * K
 
     for j in range(len(tiles[0])):
-        Z_curr[j] = math.exp( -beta(T) * (gibbs_m(tiles[0][j], T) + gibbs_assoc(T)) )
+        Z_curr[j] = math.exp( -beta(T) * (delta_G_m(tiles[0][j], T) + delta_G_assoc(T)) )
 
     for i in range(1, N):
         Z_prev  = Z_curr
@@ -43,8 +44,8 @@ def partition_function(tiles: List[List[Tile]], T: float) -> float:
 
         for j in range(len(tiles[i])):
             for m in range(len(tiles[i - 1])):
-                Z_curr[j] += math.exp( -beta(T) * gibbs_rl(tiles[i - 1][m], tiles[i][j], T) ) * Z_prev[m]
-            Z_curr[j] *= math.exp( -beta(T) * (gibbs_m(tiles[i][j], T) + gibbs_assoc(T)) )
+                Z_curr[j] += math.exp( -beta(T) * delta_G_rl(tiles[i - 1][m], tiles[i][j], T) ) * Z_prev[m]
+            Z_curr[j] *= math.exp( -beta(T) * (delta_G_m(tiles[i][j], T) + delta_G_assoc(T)) )
 
     return sum(Z_curr)
 
@@ -75,14 +76,14 @@ def minimum_free_energy(tiles: List[List[Tile]], T: float) -> float:
     M_curr: List[float] = [0] * K
 
     for j in range(len(tiles[0])):
-        M_curr[j] = gibbs_m(tiles[0][j], T) + gibbs_assoc(T)
+        M_curr[j] = delta_G_m(tiles[0][j], T) + delta_G_assoc(T)
 
     for i in range(1, N):
         M_prev = M_curr
         M_curr = [0] * K
 
         for j in range(len(tiles[i])):
-            M_curr[j] = gibbs_m(tiles[i][j], T) + gibbs_assoc(T) + min(M_prev[m] + gibbs_rl(tiles[i - 1][m], tiles[i][j], T) for m in range(len(tiles[i - 1])))
+            M_curr[j] = delta_G_m(tiles[i][j], T) + delta_G_assoc(T) + min(M_prev[m] + delta_G_rl(tiles[i - 1][m], tiles[i][j], T) for m in range(len(tiles[i - 1])))
 
     return min(M_curr)
 
@@ -113,11 +114,11 @@ def minimum_free_energy_configuration(tiles: List[List[Tile]], T: float) -> Tupl
     M: List[List[float]] = [[0 for _ in range(K)] for _ in range(N)]
 
     for j in range(len(tiles[0])):
-        M[0][j] = gibbs_m(tiles[0][j], T) + gibbs_assoc(T)
+        M[0][j] = delta_G_m(tiles[0][j], T) + delta_G_assoc(T)
 
     for i in range(1, N):
         for j in range(len(tiles[i])):
-            M[i][j] = gibbs_m(tiles[i][j], T) + gibbs_assoc(T) + min(M[i - 1][m] + gibbs_rl(tiles[i - 1][m], tiles[i][j], T) for m in range(len(tiles[i - 1])))
+            M[i][j] = delta_G_m(tiles[i][j], T) + delta_G_assoc(T) + min(M[i - 1][m] + delta_G_rl(tiles[i - 1][m], tiles[i][j], T) for m in range(len(tiles[i - 1])))
 
     return [tiles[i][M[i].index(min(M[i]))] for i in range(len(M))], min(M[-1])
 
@@ -180,10 +181,10 @@ def free_energies(tiles: List[List[Tile]], T: float) -> Tuple[Dict[Tuple[int, ..
         E = 1
 
         for i in range(N):
-            E *= math.exp( -beta(T) * (gibbs_m(tiles[i][c[i] - 1], T) + gibbs_assoc(T)) )
+            E *= math.exp( -beta(T) * (delta_G_m(tiles[i][c[i] - 1], T) + delta_G_assoc(T)) )
 
         for i in range(1, N):
-            E *= math.exp( -beta(T) * gibbs_rl(tiles[i - 1][c[i - 1] - 1], tiles[i][c[i] - 1], T) )
+            E *= math.exp( -beta(T) * delta_G_rl(tiles[i - 1][c[i - 1] - 1], tiles[i][c[i] - 1], T) )
 
         C[c] = E
         Z   += E

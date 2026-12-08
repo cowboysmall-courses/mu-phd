@@ -1,9 +1,9 @@
 
-from sdc.scaffold import Scaffold
-from sdc.tile import NullTile, Tile
+from sdc.domain.scaffold import Scaffold
+from sdc.domain.tile import NullTile, Tile
 
 
-from typing import Dict, List, Tuple
+from typing import Tuple
 
 
 

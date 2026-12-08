@@ -1,6 +1,6 @@
 
-from sdc.builders import ScaffoldBuilder, TileBuilder
-from sdc.files import write_sdc_tileset, read_sdc_tileset
+from sdc.domain.builders import ScaffoldBuilder, TileBuilder
+from sdc.utils.files import write_sdc_tileset, read_sdc_tileset
 
 
 S0 = ScaffoldBuilder("ATTTTTGATTTATGGTCATTCTCG TTTTCTGAACTGTTTAAAGCATTT GAGGGGGATTCAATGAATATTTAT GACGATTCCGCAGTATTGGACGCT CTGGCAAATTAGGCTCTGGAAAGA")

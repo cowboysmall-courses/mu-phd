@@ -10,7 +10,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 0,
@@ -22,7 +22,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -36,7 +36,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 1,
@@ -48,7 +48,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 1,
@@ -60,7 +60,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -74,7 +74,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 2,
@@ -86,7 +86,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 2,
@@ -98,7 +98,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ],
     [
@@ -112,7 +112,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 3,
@@ -124,7 +124,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         },
         {
             "layer": 3,
@@ -136,7 +136,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "sdc.builders"
+            "__modulename__": "sdc.domain.builders"
         }
     ]
 ]

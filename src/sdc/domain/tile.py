@@ -1,8 +1,6 @@
 
 from utils.dna import complement
 
-from typing import Dict, List, Tuple
-
 
 
 class Tile:

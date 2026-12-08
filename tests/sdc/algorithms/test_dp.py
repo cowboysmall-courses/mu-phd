@@ -1,7 +1,7 @@
 
-from sdc.builders import TileBuilder
-from sdc.files import read_sdc_tileset
-from sdc.statmech import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
+from sdc.algorithms.dp import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
+from sdc.domain.builders import TileBuilder
+from sdc.utils.files import read_sdc_tileset
 
 import math
 
@@ -38,6 +38,31 @@ TK  = TileBuilder(11, "TCTTTCCAAGCC ATTAGAGAGTACCTTTAATTGCTC", (12, 24, 0)).buil
 
 
 
+
+def test_partition_function__bitcopy_4pos_0():
+    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json")]
+    Z = partition_function(tileset, 273.15 + 37)
+    assert math.isclose(Z, 55.604, abs_tol = 0.001)
+
+def test_partition_function__bitcopy_4pos_1():
+    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json")]
+    Z = partition_function(tileset, 273.15 + 37)
+    assert math.isclose(Z, 55.612, abs_tol = 0.001)
+
+
+def test_partition_function__bitcopy_11pos_0():
+    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_0.json")]
+    Z = partition_function(tileset, 273.15 + 37)
+    assert math.isclose(Z, 389147.454, abs_tol = 0.001)
+
+def test_partition_function__bitcopy_11pos_1():
+    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_1.json")]
+    Z = partition_function(tileset, 273.15 + 37)
+    assert math.isclose(Z, 389201.872, abs_tol = 0.001)
+
+
+
+
 def test_minimum_free_energy__bitcopy_4pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json")]
     mfe = minimum_free_energy(tileset, 273.15 + 37)
@@ -47,7 +72,6 @@ def test_minimum_free_energy__bitcopy_4pos_1():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json")]
     mfe = minimum_free_energy(tileset, 273.15 + 37)
     assert math.isclose(mfe, -152.103, abs_tol = 0.001)
-
 
 
 def test_minimum_free_energy__bitcopy_11pos_0():
@@ -76,7 +100,6 @@ def test_minimum_free_energy_configuration__bitcopy_4pos_1():
     assert math.isclose(mfe, -152.103, abs_tol = 0.001)
 
 
-
 def test_minimum_free_energy_configuration__bitcopy_11pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_0.json")]
     configuration, mfe = minimum_free_energy_configuration(tileset, 273.15 + 37)
@@ -91,37 +114,14 @@ def test_minimum_free_energy_configuration__bitcopy_11pos_1():
 
 
 
-def test_partition_function__bitcopy_4pos_0():
-    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json")]
-    Z = partition_function(tileset, 273.15 + 37)
-    assert math.isclose(Z, 55.604, abs_tol = 0.001)
 
-def test_partition_function__bitcopy_4pos_1():
-    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json")]
-    Z = partition_function(tileset, 273.15 + 37)
-    assert math.isclose(Z, 55.612, abs_tol = 0.001)
-
-
-
-def test_partition_function__bitcopy_11pos_0():
-    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_0.json")]
-    Z = partition_function(tileset, 273.15 + 37)
-    assert math.isclose(Z, 389147.454, abs_tol = 0.001)
-
-def test_partition_function__bitcopy_11pos_1():
-    tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_1.json")]
-    Z = partition_function(tileset, 273.15 + 37)
-    assert math.isclose(Z, 389201.872, abs_tol = 0.001)
-
-
-
-def test_free_energy_database__bitcopy_4pos_0():
+def test_free_energies__bitcopy_4pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json")]
     C, Z = free_energies(tileset, 273.15 + 37)
     assert len(C) == 2 * 3 * 3 * 3
     assert math.isclose(Z, 55.604, abs_tol = 0.001)
 
-def test_free_energy_database__bitcopy_4pos_1():
+def test_free_energies__bitcopy_4pos_1():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json")]
     C, Z = free_energies(tileset, 273.15 + 37)
     assert len(C) == 2 * 3 * 3 * 3
@@ -129,7 +129,7 @@ def test_free_energy_database__bitcopy_4pos_1():
 
 
 
-def test_target_configuration_probability__bitcopy_4pos_0():
+def test_minimum_free_energy_probability__bitcopy_4pos_0():
     tileset = [[builder.build() for builder in layer] for layer in read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json")]
     probability = minimum_free_energy_probability(tileset, 273.15 + 37)
     assert math.isclose(probability, 0.019, abs_tol = 0.001)
