@@ -1,98 +1,105 @@
 
-from typing import Set, Tuple
+from typing import List, Set, Tuple
 
-from seqgen.data import read_data, write_compute, Type
+from seqgen import read_data, write_compute, Type
 from utils.dna import reverse_complements
 
 import bisect
+
+
+NULL_COMPUTE = "____________"
+FLUO_COMPUTE = "TTGGGATGCGAAGGGATGGT"
+QUEN_COMPUTE = "GGGTAGTGTGGAGAGGTGGG"
+
+
+def main() -> None:
+    print("\n")
+    print("\t\tSequence Designer - Generating a Compute (Scaffold and Tiles)\n\n")
+
+
+
+    print("\t\tGenerating Scaffold:\n")
+
+    s_data = read_data("scaffold_domains_m13")
+    s_size = 5
+    e_strt = -25.00
+    e_step = 0.25
+
+    s_dmns = create_scaffold(s_data, s_size, e_strt, e_step)
+
+    print("\n".join([f"\t\t\t{domain}" for domain in s_dmns]))
+    print("\n")
+
+    print("\t\tGenerating Scaffold Complete.\n\n")
+
+
+
+    print("\t\tGenerating Tiles:\n")
+
+    t_dmns = reverse_complements(s_dmns[::-1])
+    e_data = read_data("compute_domains_00", type = Type.COMPUTE)
+    o_data = read_data("compute_domains_01", type = Type.COMPUTE)
+    c_size = 2
+
+    c_tles = create_tiles(s_size, c_size, t_dmns, e_data, o_data)
+
+    print("\n".join([f"\t\t\t{tile[0]} {tile[1]} {tile[2]}" for tile in c_tles]))
+    print("\n")
+
+    print("\t\tGenerating Tiles Complete.\n\n")
+
+
+
+    print("\t\tWriting Compute:\n")
+
+    write_compute({"scaffold": " ".join(s_dmns), "tiles": [" ".join(t) for t in c_tles]}, "compute")
+
+    print("\t\tCompute Successfully Written.\n\n")
+
+
 
 
 def check_constraints(row: Tuple, selected: Set) -> bool:
     return row[4] not in selected
 
 
-def main() -> None:
-    s_data  = read_data("scaffold_domains_m13")
-    c_data  = [
 
-        read_data("compute_domains_00", type = Type.COMPUTE),
-        read_data("compute_domains_01", type = Type.COMPUTE)
-    ]
+def create_scaffold(s_data: List[Tuple], s_size: int, e_strt: float, e_step: float) -> List[str]:
+    s_dmns = []
 
-    e_start = -25.00
-    e_step  =   0.25
-
-    s_size  = 5
-    c_size  = 2
-
-    slctd   = set()
-    dmns    = []
-
-
-
-    print("\n")
-    print("\tSequence Designer - Generating a Scaffold")
-    print("\n")
-
-
-
-    while len(dmns) < s_size:
-        i = bisect.bisect_right(s_data, e_start, key = lambda x: x[0])
+    d_slct = set()
+    while len(s_dmns) < s_size:
+        i = bisect.bisect_right(s_data, e_strt, key = lambda x: x[0])
 
         while True:
-            if check_constraints(s_data[i], slctd):
-                dmns.append(s_data[i][4])
-                slctd.add(s_data[i][4])
+            if check_constraints(s_data[i], d_slct):
+                domain = s_data[i][4]
+                s_dmns.append(domain)
+                d_slct.add(domain)
                 break
             else:
                 i += 1
 
-        e_start += e_step
+        e_strt += e_step
 
-
-    s_dmns  = reverse_complements(dmns[::-1])
-
-    print("\t\tScaffold Domains:\n")
-    print(f"\t\t{"\n\t\t".join(s_dmns)}")
-    print("\n")
+    return s_dmns
 
 
 
-    print("\t\tTile Domains:\n")
-
+def create_tiles(s_size: int, c_size: int, t_dmns: List[str], e_data: List[Tuple], o_data: List[Tuple]) -> List[Tuple]:
     c_tiles = []
+    c_data  = [e_data, o_data]
 
     for c in c_data[0][:c_size]:
-        tile = f"____________ {dmns[0]} {c[0]}"
-        c_tiles.append(tile)
-        print(f"\t\t{tile}")
-
-    print()
+        c_tiles.append((NULL_COMPUTE, t_dmns[0], c[0]))
 
     for i in range(1, s_size - 1):
         for c1 in c_data[((i - 1) % 2)][:c_size]:
             for c2 in c_data[(i % 2)][:c_size]:
-                tile = f"{c1[1]} {dmns[i]} {c2[0]}"
-                c_tiles.append(tile)
-                print(f"\t\t{tile}")
-        print()
+                c_tiles.append((c1[1], t_dmns[i], c2[0]))
 
-    for c in c_data[(len(dmns) % 2)][:c_size]:
-        # Fluorophore-labelled strands
-        fluoro = f"{c[1]} {dmns[-1]} TTGGGATGCGAAGGGATGGT"
-        c_tiles.append(fluoro)
-        print(f"\t\t{fluoro}")
+    for c in c_data[(len(t_dmns) % 2)][:c_size]:
+        c_tiles.append((c[1], t_dmns[-1], FLUO_COMPUTE))
+        c_tiles.append((c[1], t_dmns[-1], QUEN_COMPUTE))
 
-        # Quencher-labelled strands
-        quench = f"{c[1]} {dmns[-1]} GGGTAGTGTGGAGAGGTGGG"
-        c_tiles.append(quench)
-        print(f"\t\t{quench}")
-
-    print("\n")
-
-
-    write_compute({"scaffold": " ".join(s_dmns), "tiles": c_tiles}, "compute")
-
-    print("\t\tCompute Successfully Written\n")
-    print("\n")
-
+    return c_tiles

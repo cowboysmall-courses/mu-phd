@@ -49,6 +49,7 @@ sdcsim = "sdc.sdcsim:main"
 
 
 seqgen-preprocess = "seqgen.preprocess:main"
+seqgen-analysis = "seqgen.analysis:main"
 seqgen-generate = "seqgen.generate:main"
 
 
