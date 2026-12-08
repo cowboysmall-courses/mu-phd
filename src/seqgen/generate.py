@@ -1,5 +1,5 @@
 
-from typing import List, Set, Tuple
+from typing import Dict, List, Set, Tuple
 
 from seqgen import read_data, write_compute, Type
 from utils.dna import reverse_complements
@@ -39,12 +39,18 @@ def main() -> None:
     t_dmns = reverse_complements(s_dmns[::-1])
     e_data = read_data("compute_domains_00", type = Type.COMPUTE)
     o_data = read_data("compute_domains_01", type = Type.COMPUTE)
-    c_size = 2
+    c_size = 8
 
     c_tles = create_tiles(s_size, c_size, t_dmns, e_data, o_data)
 
-    print("\n".join([f"\t\t\t{tile[0]} {tile[1]} {tile[2]}" for tile in c_tles]))
-    print("\n")
+    for c_tile in c_tles:
+        print(f"\t\t{c_tile}")
+        # print("\n".join([f"\t\t\t{tile[0]} {tile[1]} {tile[2]}" for tile in c_tles[c_tile]]))
+        print("\n".join([f"\t\t\t{tile}" for tile in c_tles[c_tile]]))
+        print("\n")
+
+    # print("\n".join([f"\t\t\t{tile[0]} {tile[1]} {tile[2]}" for tile in c_tles]))
+    # print("\n")
 
     print("\t\tGenerating Tiles Complete.\n\n")
 
@@ -52,7 +58,8 @@ def main() -> None:
 
     print("\t\tWriting Compute:\n")
 
-    write_compute({"scaffold": " ".join(s_dmns), "tiles": [" ".join(t) for t in c_tles]}, "compute")
+    write_compute({"scaffold": " ".join(s_dmns), "tiles": c_tles}, "compute")
+    # write_compute({"scaffold": " ".join(s_dmns), "tiles": [" ".join(t) for t in c_tles]}, "compute")
 
     print("\t\tCompute Successfully Written.\n\n")
 
@@ -75,6 +82,7 @@ def create_scaffold(s_data: List[Tuple], s_size: int, e_strt: float, e_step: flo
             if check_constraints(s_data[i], d_slct):
                 domain = s_data[i][4]
                 s_dmns.append(domain)
+                # s_dmns.append(f"{chr(65 + s_size - len(s_dmns))} {domain}")
                 d_slct.add(domain)
                 break
             else:
@@ -86,20 +94,38 @@ def create_scaffold(s_data: List[Tuple], s_size: int, e_strt: float, e_step: flo
 
 
 
-def create_tiles(s_size: int, c_size: int, t_dmns: List[str], e_data: List[Tuple], o_data: List[Tuple]) -> List[Tuple]:
+def create_tiles(s_size: int, c_size: int, t_dmns: List[str], e_data: List[Tuple], o_data: List[Tuple]) -> Dict[str, List[Tuple]]:
     c_tiles = []
     c_data  = [e_data, o_data]
 
+    c_dict = {}
+
+    c_dict[t_dmns[0]] = []
     for c in c_data[0][:c_size]:
-        c_tiles.append((NULL_COMPUTE, t_dmns[0], c[0]))
+        # c_tiles.append((NULL_COMPUTE, t_dmns[0], c[0]))
+        # c_dict[t_dmns[0]].append((NULL_COMPUTE, t_dmns[0], c[0]))
+        c_dict[t_dmns[0]].append(f"{NULL_COMPUTE} {t_dmns[0]} {c[0]}")
+
+    # for i in range(1, s_size - 1):
+    #     for c1, c2 in zip(c_data[((i - 1) % 2)][:c_size], c_data[(i % 2)][:c_size]):
+    #         c_tiles.append((c1[1], t_dmns[i], c2[0]))
 
     for i in range(1, s_size - 1):
+        c_dict[t_dmns[i]] = []
         for c1 in c_data[((i - 1) % 2)][:c_size]:
             for c2 in c_data[(i % 2)][:c_size]:
-                c_tiles.append((c1[1], t_dmns[i], c2[0]))
+                # c_tiles.append((c1[1], t_dmns[i], c2[0]))
+                # c_dict[t_dmns[i]].append((c1[1], t_dmns[i], c2[0]))
+                c_dict[t_dmns[i]].append(f"{c1[1]} {t_dmns[i]} {c2[0]}")
 
-    for c in c_data[(len(t_dmns) % 2)][:c_size]:
-        c_tiles.append((c[1], t_dmns[-1], FLUO_COMPUTE))
-        c_tiles.append((c[1], t_dmns[-1], QUEN_COMPUTE))
+    c_dict[t_dmns[-1]] = []
+    for c in c_data[(s_size % 2)][:c_size]:
+        # c_tiles.append((c[1], t_dmns[-1], NULL_COMPUTE))
+        # c_tiles.append((c[1], t_dmns[-1], QUEN_COMPUTE))
+        # c_dict[t_dmns[-1]].append((c[1], t_dmns[-1], NULL_COMPUTE))
+        # c_dict[t_dmns[-1]].append((c[1], t_dmns[-1], QUEN_COMPUTE))
+        c_dict[t_dmns[-1]].append(f"{c[1]} {t_dmns[-1]} {NULL_COMPUTE}")
+        c_dict[t_dmns[-1]].append(f"{c[1]} {t_dmns[-1]} {QUEN_COMPUTE}")
 
-    return c_tiles
+    # return c_tiles
+    return c_dict

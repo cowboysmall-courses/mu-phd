@@ -10,6 +10,47 @@ import math
 
 
 
+def partition_function(tiles: List[List[Tile]], T: float) -> float:
+    """
+
+        calculate the Partition Function of the tileset
+
+        Parameters
+        ----------
+        tiles: List[List[Tile]]
+            the tileset of the computation
+        T: float
+            the temperature in Kelvin
+
+        Returns
+        -------
+        float
+            the Partition Function of the tileset
+
+    """
+    N = len(tiles)
+    K = max(len(t) for t in tiles)
+
+    Z_curr: List[float] = [0] * K
+    Z_prev: List[float] = [0] * K
+
+    for j in range(len(tiles[0])):
+        Z_curr[j] = math.exp( -beta(T) * (gibbs_m(tiles[0][j], T) + gibbs_assoc(T)) )
+
+    for i in range(1, N):
+        Z_prev  = Z_curr
+        Z_curr  = [0] * K
+
+        for j in range(len(tiles[i])):
+            for m in range(len(tiles[i - 1])):
+                Z_curr[j] += math.exp( -beta(T) * gibbs_rl(tiles[i - 1][m], tiles[i][j], T) ) * Z_prev[m]
+            Z_curr[j] *= math.exp( -beta(T) * (gibbs_m(tiles[i][j], T) + gibbs_assoc(T)) )
+
+    return sum(Z_curr)
+
+
+
+
 def minimum_free_energy(tiles: List[List[Tile]], T: float) -> float:
     """
 
@@ -79,47 +120,6 @@ def minimum_free_energy_configuration(tiles: List[List[Tile]], T: float) -> Tupl
             M[i][j] = gibbs_m(tiles[i][j], T) + gibbs_assoc(T) + min(M[i - 1][m] + gibbs_rl(tiles[i - 1][m], tiles[i][j], T) for m in range(len(tiles[i - 1])))
 
     return [tiles[i][M[i].index(min(M[i]))] for i in range(len(M))], min(M[-1])
-
-
-
-
-def partition_function(tiles: List[List[Tile]], T: float) -> float:
-    """
-
-        calculate the Partition Function of the tileset
-
-        Parameters
-        ----------
-        tiles: List[List[Tile]]
-            the tileset of the computation
-        T: float
-            the temperature in Kelvin
-
-        Returns
-        -------
-        float
-            the Partition Function of the tileset
-
-    """
-    N = len(tiles)
-    K = max(len(t) for t in tiles)
-
-    Z_curr: List[float] = [0] * K
-    Z_prev: List[float] = [0] * K
-
-    for j in range(len(tiles[0])):
-        Z_curr[j] = math.exp( -beta(T) * (gibbs_m(tiles[0][j], T) + gibbs_assoc(T)) )
-
-    for i in range(1, N):
-        Z_prev  = Z_curr
-        Z_curr  = [0] * K
-
-        for j in range(len(tiles[i])):
-            for m in range(len(tiles[i - 1])):
-                Z_curr[j] += math.exp( -beta(T) * gibbs_rl(tiles[i - 1][m], tiles[i][j], T) ) * Z_prev[m]
-            Z_curr[j] *= math.exp( -beta(T) * (gibbs_m(tiles[i][j], T) + gibbs_assoc(T)) )
-
-    return sum(Z_curr)
 
 
 

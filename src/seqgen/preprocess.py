@@ -1,7 +1,5 @@
 
-from statistics import mean, median, stdev, variance
-
-from utils.analytics import free_energy
+from utils.statmech import structure_free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 
 from seqgen import create_filesystem, write_data
@@ -32,7 +30,7 @@ def main() -> None:
     for i in range(slen):
         domain = sdna[i:i + size]
         # (energy, start_position, end_position, temperature, domain)
-        data.append((free_energy(domain, reverse_complement(domain), 273.15 + temp), i, i + size, 273.15 + temp, domain))
+        data.append((structure_free_energy(domain, reverse_complement(domain), 273.15 + temp), i, i + size, 273.15 + temp, domain))
         print(f"\t\t\t     Position: {i + 1:>10}", end = "\r")
     print("\n")
 

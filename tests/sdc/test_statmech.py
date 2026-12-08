@@ -1,7 +1,7 @@
 
 from sdc.builders import TileBuilder
 from sdc.files import read_sdc_tileset
-from sdc.energy import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
+from sdc.statmech import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
 
 import math
 
