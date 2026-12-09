@@ -15,14 +15,18 @@ def main() -> None:
     print("\tNUPACK Analysis - Free Energy Comparison")
     print("\n")
 
+
+    print("\t\tComparing Free Energy:\n")
+
     S1 = "CGTTGA"
     S2 = S1.translate(TRANSLATOR)[::-1]
 
-    TL = np.linspace(273.15, 343.15, num = 100).tolist()
+    TL = np.linspace(0, 70, num = 100).tolist()
 
-    E = []
+    DE = []
     for T in TL:
-        E.append(structure_free_energy(S1, S2, T) - delta_G(S1, S2, T))
+        DE.append(structure_free_energy(S1, S2, 273.15 + T) - delta_G(S1, S2, 273.15 + T))
 
-    plot_result(TL, E, "analysis", "analysis_02", "Difference Between Free Energy Calculations")
-    print()
+    plot_result(TL, DE, "analysis", "analysis_02", "Difference Between Free Energy Calculations")
+
+    print("\t\tFree Energy Compparison Complete.\n\n")

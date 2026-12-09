@@ -24,4 +24,9 @@ def minimum_free_energy(strands: List[str], T: float) -> float:
 def structure_free_energy(S1: str, S2: str, T: float) -> float:
     model = Model(material = "dna", kelvin = T)
     strct = "+".join(["("*len(S1), ")"*len(S2)])
-    return structure_energy([S1, S2], strct, model)
+    return model.structure_energy([S1, S2], strct)
+
+def stacking_free_energy(S1: str, S2: str, T: float) -> float:
+    model = Model(material = "dna", kelvin = T)
+    strct = "+".join(["("*len(S1), ")"*len(S2)])
+    return model.stack_energies(loop = f"{S1}+{S2}", structure = strct)
