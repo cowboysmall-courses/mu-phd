@@ -3,7 +3,7 @@ from typing import List
 from pathlib import Path
 from seaborn.objects import Plot
 
-from utils.stats import construct_kde
+from utils.statistics import construct_kde
 
 import matplotlib.pyplot as plt
 import seaborn as sns

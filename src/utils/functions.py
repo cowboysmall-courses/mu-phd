@@ -4,15 +4,15 @@ from typing import List, Any
 from collections.abc import Callable
 
 
-def repeat_function(function: Callable[..., str], times: int | None = None, *args: Any) -> List[Any]:
+def repeat_function(function: Callable[..., Any], times: int | None = None, *args: Any) -> List[Any]:
     """
 
-        repeatedly calls a function that returns a string a specified number of times and returns the result in a list
+        repeatedly calls a function, that returns a value, a specified number of times, and returns the results in a list
         based on example provided in itertools documentation: https://docs.python.org/3/library/itertools.html#itertools-recipes
 
         Parameters
         ----------
-        function: Callable[[], str]
+        function: Callable[..., Any]
             the function to call
         times: int
             the number of times to call the function
@@ -21,7 +21,7 @@ def repeat_function(function: Callable[..., str], times: int | None = None, *arg
 
         Returns
         -------
-        List[str]
+        List[Any]
             the collected results of calling the function multiple times
 
     """

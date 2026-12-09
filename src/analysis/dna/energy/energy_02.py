@@ -1,5 +1,5 @@
 
-from utils.analytics import free_energy
+from utils.statmech import structure_free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 from analysis.dna import plot_full_results
 
@@ -28,7 +28,7 @@ def main() -> None:
         tnrg = []
         for j in range(i, slen, size):
             base = sdna[j:j + size]
-            tnrg.append((free_energy(base, reverse_complement(base), 273.15 + t_st), j, j + size, base))
+            tnrg.append((structure_free_energy(base, reverse_complement(base), 273.15 + t_st), j, j + size, base))
         data = [x[0] for x in tnrg]
 
         plot_full_results(data, "The Energy Distribution", "energy/offset", f"m13_7249_[3-5]_data01_{i:02d}_{t_st}", f"Free Energy - [3'-5'] - Data 01 - (Offset {i})")

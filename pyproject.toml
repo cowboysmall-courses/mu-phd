@@ -6,7 +6,6 @@ readme = "README.md"
 authors = [
     { name = "Jerry Kiely", email = "jerry@cowboysmall.com" }
 ]
-# requires-python = ">=3.13, <3.14"
 requires-python = ">=3.15"
 dependencies = [
     "levenshtein>=0.27.5",
@@ -19,7 +18,6 @@ dependencies = [
 ]
 
 [build-system]
-# requires = ["uv_build>=0.10.12,<0.11.0"]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
@@ -29,11 +27,9 @@ namespace = true
 [[tool.uv.index]]
 name = "hamilton"
 url = "https://dna.hamilton.ie/pypi/simple/"
-# url = "https://dna.hamilton.ie/pypi-public/"
 explicit = true
 
 [tool.uv.sources]
-# nupack = { path = "tools/nupack/nupack-4.0.2.0-cp313-cp313-linux_x86_64.whl" }
 nupack = { index = "hamilton" }
 kithairon-link = { index = "hamilton" }
 
@@ -98,13 +94,18 @@ exp-sdc-br-parity = "experiments.sdc.bind_replace.parity.experiment:main"
 exp-sdc-bu-bitcopy = "experiments.sdc.bind_unbind.experiment:main"
 
 
-nupack-design-tube-01 = "research.nupack.tutorial.design_tube_01:main"
-nupack-analysis-tube-01 = "research.nupack.tutorial.analysis_tube_01:main"
-nupack-analysis-complex-01 = "research.nupack.tutorial.analysis_complex_01:main"
-nupack-analysis-complex-02 = "research.nupack.tutorial.analysis_complex_02:main"
-nupack-analysis-complex-03 = "research.nupack.tutorial.analysis_complex_03:main"
-nupack-analysis-complex-04 = "research.nupack.tutorial.analysis_complex_04:main"
-nupack-analysis-complex-05 = "research.nupack.tutorial.analysis_complex_05:main"
+nupack-analysis-01 = "research.nupack.analysis.analysis_01:main"
+nupack-analysis-02 = "research.nupack.analysis.analysis_02:main"
+nupack-analysis-03 = "research.nupack.analysis.analysis_03:main"
+
+nupack-tutorial-complex-01 = "research.nupack.tutorial.complex_01:main"
+nupack-tutorial-complex-02 = "research.nupack.tutorial.complex_02:main"
+nupack-tutorial-complex-03 = "research.nupack.tutorial.complex_03:main"
+nupack-tutorial-complex-04 = "research.nupack.tutorial.complex_04:main"
+nupack-tutorial-complex-05 = "research.nupack.tutorial.complex_05:main"
+
+nupack-tutorial-tube-analysis-01 = "research.nupack.tutorial.tube_analysis_01:main"
+nupack-tutorial-tube-design-01 = "research.nupack.tutorial.tube_design_01:main"
 
 vienna-analysis-01 = "research.viennarna.analysis_01:main"
 vienna-analysis-02 = "research.viennarna.analysis_02:main"

@@ -1,5 +1,5 @@
 
-from utils.analytics import ensemble_free_energy
+from utils.statmech import ensemble_free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 from analysis.dna import plot_results_together
 

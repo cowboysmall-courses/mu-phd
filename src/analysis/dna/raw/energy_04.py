@@ -1,5 +1,5 @@
 
-from utils.analytics import free_energy
+from utils.statmech import structure_free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 from analysis.dna import plot_result
 
@@ -29,7 +29,7 @@ def main() -> None:
             base = sdna[j:j + size]
             if len(base) == size:
                 comp = reverse_complement(base)
-                snrg.append(free_energy(base, comp, 273.15 + t_st))
+                snrg.append(structure_free_energy(base, comp, 273.15 + t_st))
 
         print(f"\tposition {i:>2} completed...", end = "\r")
 

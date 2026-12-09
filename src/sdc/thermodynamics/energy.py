@@ -2,7 +2,7 @@
 from sdc.domain.tile import NullTile, Tile
 from sdc.thermodynamics import WCDB, MMDB, ATTA, INIT, SYMC, TATP
 
-from utils.dna import is_self_complementary
+from utils.dna import is_self_complementary, reverse_complement
 
 from typing import Callable
 
@@ -41,9 +41,9 @@ def delta_G(strand1: str, strand2: str, T: float) -> float:
         Parameters
         ----------
         strand1: str
-            the first strand
+            the first strand - in 5' -> 3'
         strand2: str
-            the second strand
+            the second strand - in 3' -> 5'
         T: float
             the temperature in Kelvin
 
@@ -53,6 +53,7 @@ def delta_G(strand1: str, strand2: str, T: float) -> float:
             the Free Energy of binding
 
     """
+    strand2 = strand2[::-1]
 
     D_G = 0
 
@@ -193,7 +194,7 @@ def delta_G_rl(left: Tile, right: Tile, T: float) -> float:
     """
     if isinstance(left, NullTile) or isinstance(right, NullTile):
         return 0
-    return delta_G(left.get_right(), right.get_left()[::-1], T)
+    return delta_G(left.get_right(), right.get_left(), T)
 
 
 
@@ -248,7 +249,7 @@ def delta_G_m(middle: Tile, T: float) -> float:
     """
     if isinstance(middle, NullTile):
         return 0
-    return delta_G(middle.get_middle(), middle.get_middle_complement(), T)
+    return delta_G(middle.get_middle(), reverse_complement(middle.get_middle()), T)
 
 
 

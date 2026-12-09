@@ -1,5 +1,5 @@
 
-from utils.analytics import ensemble_free_energy, minimum_free_energy
+from utils.statmech import ensemble_free_energy, minimum_free_energy
 from utils.dna import read_dna_from_file
 from analysis.dna import plot_result
 
