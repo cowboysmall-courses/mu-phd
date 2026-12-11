@@ -1,0 +1,347 @@
+\documentclass{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{abstract}
+\usepackage{listings}
+
+
+\title{Metrics}
+\author{Jerry Kiely}
+\date{December 2026}
+
+
+
+\begin{document}
+\maketitle
+
+
+
+
+% \noindent\textbf{Keywords:} metrics, partition function, minimum free energy
+
+
+
+
+\section{The Basic Case}
+
+
+Consider the partition function of a system \(S\): \bigskip
+
+\[
+    Z = \sum\limits_{i} e^{- \beta E_i}
+\] \bigskip
+
+\noindent
+which is the sum of the individual Boltzmann factors:\bigskip
+
+\[
+    \mathbb{P}(E_i) \propto e^{- \beta E_i}
+\] \bigskip
+
+\noindent
+where \( \mathbb{P}(E_i) \) is the equilibrium probability of the state with energy \( E_i \) and where: \bigskip
+
+\[
+    \beta = \frac{1}{k_B T}
+\] \bigskip
+
+\noindent
+If we differentiate \(Z\) with respect to \(E_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial E_j} Z &= \frac{\partial }{\partial E_j} \left( \sum\limits_{i} e^{-\beta E_i} \right) \\
+    &= \sum\limits_{i} \frac{\partial }{\partial E_j} e^{-\beta E_i} \\
+    &= \sum\limits_{i} e^{-\beta E_i} \frac{\partial }{\partial E_j} (-\beta E_i)  \\
+    &= -\beta \sum\limits_{i} e^{-\beta E_i} \delta_{ij} \\
+    &= -\beta e^{-\beta E_j}
+\end{align*} \bigskip
+
+\noindent
+Consider the Free Energy \(F\) of the system: \bigskip
+
+\[
+    F = -\frac{1}{\beta} \ln (Z)
+\] \bigskip
+
+\noindent
+If we differentiate \( F \) with respect to \(E_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial E_j} F &= \frac{\partial }{\partial E_j} \left(-\frac{1}{\beta} \ln (Z) \right) \\
+    &= - \frac{1}{\beta} . \frac{\partial }{\partial E_j} \ln  (Z) \\
+    &= - \frac{1}{\beta} . \frac{1}{Z} . \frac{\partial }{\partial E_j} Z \\
+    &= - \frac{1}{\beta} . \frac{1}{Z} . \left(-\beta e^{-\beta E_j} \right)  \\
+    &= \frac{1}{Z} e^{-\beta E_j} \\
+    &= \mathbb{P}(E_j)
+\end{align*} \bigskip
+
+\noindent
+We retrieve the probability that the system at equilibrium occupies the state with energy \(E_j\). \bigskip
+
+
+
+
+
+
+
+\section{Scaling}
+
+We denote the scaled version of the partition function as \(Z_{\alpha}\): \bigskip
+
+\[
+    Z_{\alpha} = \sum\limits_{i} e^{- \beta \alpha E_i}
+\] \bigskip
+
+\noindent
+If we differentiate \(Z_{\alpha}\) with respect to \(E_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial E_j} Z_{\alpha} &= \frac{\partial }{\partial E_j} \left( \sum\limits_{i} e^{-\beta \alpha E_i} \right) \\
+    &= \sum\limits_{i} \frac{\partial }{\partial E_j} e^{-\beta \alpha E_i} \\
+    &= \sum\limits_{i} e^{-\beta \alpha E_i} \frac{\partial }{\partial E_j} (-\beta \alpha E_i)  \\
+    &= -\beta \alpha \sum\limits_{i} e^{-\beta \alpha E_i} \delta_{ij} \\
+    &= -\beta \alpha e^{-\beta \alpha E_j}
+\end{align*} \bigskip
+
+\noindent
+Consider the Free Energy \(F_{\alpha}\) of the system: \bigskip
+
+\[
+    F_{\alpha} = -\frac{1}{\beta} \ln (Z_{\alpha})
+\] \bigskip
+
+\noindent
+If we differentiate \( F_{\alpha} \) with respect to \(E_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial E_j} F_{\alpha} &= \frac{\partial }{\partial E_j} \left(-\frac{1}{\beta} \ln (Z_{\alpha}) \right) \\
+    &= - \frac{1}{\beta} . \frac{\partial }{\partial E_j} \ln  (Z_{\alpha}) \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\alpha}} . \frac{\partial }{\partial E_j} Z_{\alpha} \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\alpha}} . \left(-\beta \alpha e^{-\beta \alpha E_j} \right)  \\
+    &= \alpha . \frac{1}{Z_{\alpha}} e^{-\beta \alpha E_j} \\
+    &= \alpha . \mathbb{P}(\alpha E_j)
+\end{align*} \bigskip
+
+\noindent
+We retrieve the probability that the system at equilibrium occupies the state with energy \(\alpha E_j\). If we differentiate \(Z_{\alpha}\) with respect to \(\alpha\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \alpha} Z_{\alpha} &= \frac{\partial }{\partial \alpha} \left( \sum\limits_{i} e^{-\beta \alpha E_i} \right) \\
+    &= \sum\limits_{i} \frac{\partial }{\partial \alpha} e^{-\beta \alpha E_i} \\
+    &= \sum\limits_{i} e^{-\beta \alpha E_i} \frac{\partial }{\partial \alpha} (-\beta \alpha E_i)  \\
+    &= \sum\limits_{i} -\beta E_i e^{-\beta \alpha E_i}  \\
+    &= - \frac{\beta}{\alpha} \sum\limits_{i} \alpha E_i e^{-\beta \alpha E_i}  \\
+    &= - \frac{\beta}{\alpha} \langle \alpha E \rangle \\
+    &= - \beta \langle E \rangle
+\end{align*} \bigskip
+
+\noindent
+where \( \langle E \rangle \) is the expected or average energy. If we differentiate the Free Energy \(F_{\alpha}\) with respect to \( \alpha \):  \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \alpha} F_{\sigma} &= \frac{\partial }{\partial \alpha} \left( -\frac{1}{\beta}  \ln (Z_{\alpha}) \right) \\
+    &= -\frac{1}{\beta} . \frac{\partial }{\partial \alpha} \ln (Z_{\alpha}) \\
+    &= -\frac{1}{\beta} . \frac{1}{Z_{\alpha}} . \frac{\partial }{\partial \alpha} Z_{\alpha} \\
+    &= -\frac{1}{\beta} . \frac{1}{Z_{\alpha}} . \left(  - \beta \langle E \rangle \right) \\
+    &= \frac{1}{Z_{\sigma}} . \langle E \rangle
+\end{align*} \bigskip
+
+
+
+
+
+
+
+
+\section{Translation}
+
+
+\noindent
+We rewrite the partition function in terms of the minimum free energy. We begin by rewriting the energy in terms of the minimum free energy \(E_{\min}\): \bigskip
+
+\[
+    E_i = E_{\min} + \epsilon_i
+\] \bigskip
+
+\noindent
+We denote this modified version of the partition function as \(Z_{\epsilon}\): \bigskip
+
+\[
+    Z_{\epsilon} = \sum\limits_{i} e^{- \beta \epsilon_i}
+\] \bigskip
+
+\noindent
+We denote this modified version of the free energy of the system as \(F_{\epsilon}\): \bigskip
+
+\[
+    F_{\epsilon} = -\frac{1}{\beta} \ln(  Z_{\epsilon}  )
+\] \bigskip
+
+\noindent
+Returning to the partition function: \bigskip
+
+\begin{align*}
+    Z &= \sum\limits_{i} e^{- \beta (E_{\min} + \epsilon_i)} \\
+      &= \sum\limits_{i} e^{- \beta E_{\min}} e^{- \beta \epsilon_i} \\
+      &= e^{- \beta E_{\min}} \sum\limits_{i} e^{- \beta \epsilon_i} \\
+      &= e^{- \beta E_{\min}} . Z_{\epsilon}
+\end{align*} \bigskip
+
+\noindent
+Returning to our definition of the Free Energy of the system: \bigskip
+
+\begin{align*}
+    F &= -\frac{1}{\beta} \ln (Z) \\
+    &= -\frac{1}{\beta} \ln( e^{- \beta E_{\min}} . Z_{\epsilon} ) \\
+    &= -\frac{1}{\beta} \left( \ln( e^{- \beta E_{\min}}) + \ln( Z_{\epsilon} ) \right) \\
+    &= -\frac{1}{\beta} \left( - \beta E_{\min} + \ln( Z_{\epsilon} ) \right) \\
+    &= -\frac{1}{\beta} (- \beta E_{\min}) -\frac{1}{\beta} \ln(  Z_{\epsilon} ) \\
+    &= E_{\min} -\frac{1}{\beta} \ln(  Z_{\epsilon} ) \\
+    &= E_{\min} + F_{\epsilon}
+\end{align*} \bigskip
+
+\noindent
+Leaving us with: \bigskip
+
+\begin{align*}
+    F - E_{\min} &= F_{\epsilon}
+\end{align*} \bigskip
+
+\noindent
+which could potentially be used as a metric to help understand the distribution of energy
+states within a system, although crucial details, such as the count of states, are missing,
+which renders it less useful. For example, there is no way to distinguish between a system
+with many states and energies close to \(E_{\min}\), and a system with few states, but with
+greater separation between energies. \bigskip
+
+\noindent
+If we differentiate \( F_{\epsilon} \) with respect to \(\epsilon_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \epsilon_j} F_{\epsilon} &= \frac{\partial }{\partial \epsilon_j} \left(-\frac{1}{\beta} \ln (Z_{\epsilon}) \right) \\
+    &= - \frac{1}{\beta} . \frac{\partial }{\partial \epsilon_j} \ln (Z_{\epsilon}) \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\epsilon}} . \frac{\partial }{\partial \epsilon_j} Z_{\epsilon} \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\epsilon}} . \left(-\beta e^{-\beta \epsilon_j} \right)  \\
+    &= \frac{1}{Z_{\epsilon}} e^{-\beta \epsilon_j} \\
+    &= \mathbb{P}(\epsilon_j)
+\end{align*} \bigskip
+
+\noindent
+We retrieve the probability that the system occupies the state with energy \(\epsilon_j\). \bigskip
+
+
+
+
+
+
+
+
+
+
+
+\section{Translation followed by Scaling}
+
+
+\noindent
+Consider the following: \bigskip
+
+\[
+    E_i = E_{\min} + \sigma \epsilon_i
+\] \bigskip
+
+\noindent
+Where we have included a new scaling factor \( \sigma \). We denote this scaled version of the partition function as \(Z_{\sigma}\): \bigskip
+
+\[
+    Z_{\sigma} = \sum\limits_{i} e^{- \beta \sigma \epsilon_i}
+\] \bigskip
+
+
+\noindent
+We denote this scaled version of the free energy of the system as \(F_{\sigma}\): \bigskip
+
+\[
+    F_{\sigma} = -\frac{1}{\beta} \ln(  Z_{\sigma}  )
+\] \bigskip
+
+\noindent
+Returning to the partition function: \bigskip
+
+\begin{align*}
+    Z &= \sum\limits_{i} e^{- \beta (E_{\min} + \sigma \epsilon_i)} \\
+    &= \sum\limits_{i} e^{- \beta E_{\min}} e^{- \beta \sigma \epsilon_i} \\
+    &= e^{- \beta E_{\min}} \sum\limits_{i} e^{- \beta \sigma \epsilon_i} \\
+    &= e^{- \beta E_{\min}} . Z_{\sigma}
+\end{align*} \bigskip
+
+
+\noindent
+Once again returning to our definition of the Free Energy of the system: \bigskip
+
+\begin{align*}
+    F &= -\frac{1}{\beta} \ln (Z)  \\
+    &= -\frac{1}{\beta} \ln ( e^{- \beta E_{\min}} . Z_{\sigma} ) \\
+    &= -\frac{1}{\beta} \left( \ln( e^{- \beta E_{\min}}) + \ln( Z_{\sigma} ) \right) \\
+    &= -\frac{1}{\beta} \left( - \beta E_{\min} + \ln( Z_{\sigma} ) \right) \\
+    &= -\frac{1}{\beta} (- \beta E_{\min}) -\frac{1}{\beta} \ln(  Z_{\sigma} ) \\
+    &= E_{\min} -\frac{1}{\beta} \ln(  Z_{\sigma} ) \\
+    &= E_{\min} + F_{\sigma}
+\end{align*} \bigskip
+
+\noindent
+Leaving us once again with: \bigskip
+
+\begin{align*}
+    F - E_{\min} &= F_{\sigma}
+\end{align*} \bigskip
+
+
+\noindent
+If we differentiate the Free Energy \( F_{\sigma} \) with respect to \(\epsilon_j\): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \epsilon_j} F_{\sigma} &= \frac{\partial }{\partial \epsilon_j} \left(-\frac{1}{\beta} \ln (Z_{\sigma}) \right) \\
+    &= - \frac{1}{\beta} . \frac{\partial }{\partial \epsilon_j} \ln  (Z_{\sigma}) \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\sigma}} . \frac{\partial }{\partial \epsilon_j} Z_{\sigma} \\
+    &= - \frac{1}{\beta} . \frac{1}{Z_{\sigma}} . \left(-\beta \sigma  e^{-\beta \sigma \epsilon_j} \right)  \\
+    &= \sigma . \frac{1}{Z_{\sigma}} e^{-\beta \sigma \epsilon_j} \\
+    &= \sigma . \mathbb{P}(\sigma \epsilon_j)
+\end{align*} \bigskip
+
+
+\noindent
+Differentiating \(Z_{\sigma}\) with respect to \( \sigma \): \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \sigma} Z_{\sigma} &= \frac{\partial }{\partial \sigma} \left( \sum\limits_{i} e^{- \beta \sigma \epsilon_i} \right) \\
+    &= \sum\limits_{i} \frac{\partial }{\partial \sigma} e^{- \beta \sigma \epsilon_i} \\
+    &= \sum\limits_{i} -\beta \epsilon_i e^{- \beta \sigma \epsilon_i} \\
+    &= - \frac{\beta}{\sigma}  \sum\limits_{i} \sigma \epsilon_i e^{- \beta \sigma \epsilon_i} \\
+    &= - \frac{\beta}{\sigma} \langle \sigma \epsilon \rangle \\
+    &= - \beta \langle \epsilon \rangle
+\end{align*} \bigskip
+
+\noindent
+where \( \langle \epsilon \rangle \) is the expected or average energy. If we differentiate the Free Energy \(F_{\sigma}\) with respect to \( \sigma \):  \bigskip
+
+\begin{align*}
+    \frac{\partial }{\partial \sigma} F_{\sigma} &= \frac{\partial }{\partial \sigma} \left( -\frac{1}{\beta}  \ln (Z_{\sigma}) \right) \\
+    &= -\frac{1}{\beta} . \frac{\partial }{\partial \sigma} \ln (Z_{\sigma}) \\
+    &= -\frac{1}{\beta} . \frac{1}{Z_{\sigma}} . \frac{\partial }{\partial \sigma} Z_{\sigma} \\
+    &= -\frac{1}{\beta} . \frac{1}{Z_{\sigma}} . \left(  - \beta \langle \epsilon \rangle \right) \\
+    &= \frac{1}{Z_{\sigma}} . \langle \epsilon \rangle
+\end{align*} \bigskip
+
+
+
+
+
+
+
+
+
+\end{document}
