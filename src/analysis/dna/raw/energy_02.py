@@ -1,5 +1,5 @@
 
-from utils.statmech import structure_free_energy
+from libraries.nupack import structure_free_energy
 from utils.dna import reverse_complement, read_dna_from_file
 from analysis.dna import plot_result
 

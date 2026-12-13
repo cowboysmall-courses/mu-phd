@@ -52,11 +52,11 @@ def main() -> None:
 
 
 
-    print("\t\tWriting Compute:\n")
+    print("\t\tWriting Library:\n")
 
-    write_compute({"scaffold": " ".join(s_dmns), "tiles": c_tles}, "compute")
+    write_compute({"scaffold": " ".join(s_dmns), "tiles": c_tles}, "library")
 
-    print("\t\tCompute Successfully Written.\n\n")
+    print("\t\tLibrary Successfully Written.\n\n")
 
 
 

@@ -1,6 +1,5 @@
 
-
-from nupack import Model, structure_energy, pfunc, mfe
+from nupack import Model, pfunc, mfe
 
 from typing import List
 
@@ -13,13 +12,13 @@ def ensemble_free_energy(strands: List[str], T: float) -> float:
     model = Model(material = "dna", kelvin = T)
     return pfunc(strands, model)[1]
 
-def binding_free_energy(S1: str, S2: str, T: float) -> float:
-    model = Model(material = "dna", kelvin = T)
-    return pfunc([S1, S2], model)[1] - pfunc([S1], model)[1] - pfunc([S2], model)[1]
-
 def minimum_free_energy(strands: List[str], T: float) -> float:
     model = Model(material = "dna", kelvin = T)
     return mfe(strands, model)[0].energy
+
+def binding_free_energy(S1: str, S2: str, T: float) -> float:
+    model = Model(material = "dna", kelvin = T)
+    return pfunc([S1, S2], model)[1] - pfunc([S1], model)[1] - pfunc([S2], model)[1]
 
 def structure_free_energy(S1: str, S2: str, T: float) -> float:
     model = Model(material = "dna", kelvin = T)

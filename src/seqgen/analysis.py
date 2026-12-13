@@ -24,5 +24,4 @@ def main() -> None:
 
     print("\n")
 
-
     print("\t\tData Analysis Complete.\n\n")
