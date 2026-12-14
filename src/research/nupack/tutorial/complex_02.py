@@ -1,7 +1,7 @@
 
 from nupack import Complex, Model, Strand, complex_analysis
 
-from utils.statmech import structure_free_energy, ensemble_free_energy
+from libraries.nupack import structure_free_energy, ensemble_free_energy
 
 from sdc.thermodynamics.energy import delta_G
 

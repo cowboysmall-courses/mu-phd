@@ -60,6 +60,8 @@ analysis-dna-energy-35-data01 = "analysis.dna.energy.energy_02:main"
 analysis-dna-energy-53-data02 = "analysis.dna.energy.energy_03:main"
 analysis-dna-energy-35-data02 = "analysis.dna.energy.energy_04:main"
 
+analysis-dna-entropy-53-data01 = "analysis.dna.entropy.energy_01:main"
+
 analysis-dna-raw-53-data01 = "analysis.dna.raw.energy_01:main"
 analysis-dna-raw-35-data01 = "analysis.dna.raw.energy_02:main"
 analysis-dna-raw-53-data02 = "analysis.dna.raw.energy_03:main"

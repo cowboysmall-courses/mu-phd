@@ -13,6 +13,22 @@ import pandas as pd
 STYLE = {"edgecolor": "gainsboro", "linewidth": 1}
 
 
+def plot_xy(x: List[float], y: List[float], path:str, name: str, title: str = "Title", x_label: str = "X Label", y_label: str = "Y Label") -> None:
+    Path(f"./output/analysis/dna/{path}").mkdir(parents = True, exist_ok = True)
+
+    plt.style.use("ggplot")
+    plt.subplots(figsize = (12, 5))
+
+    plt.title(title)
+    plt.grid(True)
+    plt.xlabel(x_label)
+    plt.ylabel(y_label)
+    plt.plot(x, y, label = y_label, color = "C2")
+    plt.legend()
+
+    plt.savefig(f"./output/analysis/dna/{path}/{name}.png")
+    plt.close()
+
 
 def plot_result(energy: List[float], path:str, name: str, title: str = "Title") -> None:
     Path(f"./output/analysis/dna/{path}").mkdir(parents = True, exist_ok = True)
