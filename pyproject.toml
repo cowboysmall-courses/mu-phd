@@ -89,6 +89,9 @@ res-sdc-parity = "research.sdc.sdc_parity:main"
 res-mfe-ss-dna = "research.mfe.ss_dna:main"
 
 exp-adleman = "experiments.adleman.experiment:main"
+
+exp-ising = "experiments.ising.experiment:main"
+
 exp-sdc-br-bitcopy = "experiments.sdc.bind_replace.bitcopy.experiment:main"
 exp-sdc-br-counter = "experiments.sdc.bind_replace.counter.experiment:main"
 exp-sdc-br-hamilton = "experiments.sdc.bind_replace.hamilton.experiment:main"

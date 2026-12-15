@@ -89,10 +89,9 @@ def create_scaffold(s_data: List[Tuple], s_size: int, e_strt: float, e_step: flo
 
 
 def create_tiles(s_size: int, c_size: int, t_dmns: List[str], e_data: List[Tuple], o_data: List[Tuple]) -> Dict[str, List[Tuple]]:
-    c_tiles = []
     c_data  = [e_data, o_data]
 
-    c_dict = {}
+    c_dict  = {}
 
     c_dict[t_dmns[0]] = []
     for i, c in enumerate(c_data[0][:c_size]):
