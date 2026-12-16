@@ -30,6 +30,7 @@ def plot_xy(x: List[float], y: List[float], path:str, name: str, title: str = "T
     plt.close()
 
 
+
 def plot_result(energy: List[float], path:str, name: str, title: str = "Title") -> None:
     Path(f"./output/analysis/dna/{path}").mkdir(parents = True, exist_ok = True)
 
@@ -146,5 +147,3 @@ def dist_result(energy: List[float], path:str, name: str, title: str = "Title") 
 
     plt.savefig(f"./output/analysis/dna/{path}/d_{name}.png")
     plt.close()
-
-
