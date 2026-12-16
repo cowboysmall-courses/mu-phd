@@ -24,7 +24,7 @@ def main() -> None:
         m = np.random.randint(0, M)
 
         E = delta_energy(C, n, m)
-        if E < 0 or np.random.rand() < np.exp(-B * E):
+        if E <= 0 or np.random.rand() < np.exp(-B * E):
             C[n, m] = -C[n, m]
 
         if (i + 1) % 1000 == 0:
