@@ -14,7 +14,7 @@ def main() -> None:
     B = beta(T)
 
     print("\n")
-    print("\tSimulation: The 2D Ising Model")
+    print("\tSimulation: The 2D Ising Model - States")
     print("\n")
 
     J = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024}

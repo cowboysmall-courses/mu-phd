@@ -15,7 +15,7 @@ def main() -> None:
     M = 16
 
     print("\n")
-    print("\tSimulation: The 2D Ising Model")
+    print("\tSimulation: The 2D Ising Model - Results")
     print("\n")
 
     EM = np.zeros(S)
@@ -44,10 +44,10 @@ def main() -> None:
         EC[t] = np.var(ee) * B**2 * K
         ES[t] = np.var(em) * B
 
-        print(f"\t{t + 1:>10} time steps...", end = "\r")
+        print(f"\t{t + 1:>10} temperature steps...", end = "\r")
 
     print("\n\n")
-    print("\t  completed time steps.   ")
+    print("\t  completed temperature steps.   ")
     print("\n")
 
     R = {

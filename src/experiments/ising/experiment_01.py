@@ -14,11 +14,11 @@ def main() -> None:
     B = beta(T)
 
     print("\n")
-    print("\tSimulation: The 2D Ising Model")
+    print("\tSimulation: The 2D Ising Model - Animation")
     print("\n")
 
     plot_animation(ising_step, [C, B], I, "2D Ising Model", "experiment_01")
 
     print("\n\n")
-    print("\t  completed steps.   ")
+    print("\t  animation created.   ")
     print("\n")
