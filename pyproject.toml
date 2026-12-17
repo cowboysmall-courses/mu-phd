@@ -92,6 +92,7 @@ exp-adleman = "experiments.adleman.experiment:main"
 
 exp-ising-01 = "experiments.ising.experiment_01:main"
 exp-ising-02 = "experiments.ising.experiment_02:main"
+exp-ising-03 = "experiments.ising.experiment_03:main"
 
 exp-sdc-br-bitcopy = "experiments.sdc.bind_replace.bitcopy.experiment:main"
 exp-sdc-br-counter = "experiments.sdc.bind_replace.counter.experiment:main"

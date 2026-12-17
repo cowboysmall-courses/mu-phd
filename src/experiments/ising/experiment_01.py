@@ -1,5 +1,5 @@
 
-from experiments.ising import beta, ising_step, plot_ising_animation
+from experiments.ising import beta, ising_step, plot_ising_states_animation
 
 import numpy as np
 
@@ -26,4 +26,4 @@ def main() -> None:
     print("\t  completed steps.   ")
     print("\n")
 
-    plot_ising_animation(S, "experiment_01")
+    plot_ising_states_animation(S, "experiment_01")

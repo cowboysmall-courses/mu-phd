@@ -1,53 +1,33 @@
 
-from experiments.ising import beta, energy, ising_step, magnetization, plot_ising_results
+from experiments.ising import beta, ising_step, plot_ising_states_separately
 
 import numpy as np
 
 
 def main() -> None:
-    S = 100
-    K = 1.0
-    T = np.linspace(1, 10, S)
+    I = 1024
+    N = 128
+    M = 128
 
-    I = 1000
-    J = 1000
-    N = 16
-    M = 16
+    C = np.random.choice([-1, 1], size = (N, M))
+    T = 0.5
+    B = beta(T)
 
     print("\n")
     print("\tSimulation: The 2D Ising Model")
     print("\n")
 
-    EM = np.zeros(S)
-    EE = np.zeros(S)
-    EC = np.zeros(S)
-    ES = np.zeros(S)
+    J = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024}
 
-    for t in range(S):
-        C = np.random.choice([-1, 1], size = (N, M))
-        B = beta(T[t])
-
-        # Equilibriate...
-        for i in range(I):
-            ising_step(C, N, M, B)
-
-        # Measure...
-        ee = []
-        em = []
-        for j in range(J):
-            ising_step(C, N, M, B)
-            ee.append(energy(C))
-            em.append(magnetization(C))
-
-        EE[t] = np.mean(ee)
-        EM[t] = np.mean(em)
-        EC[t] = np.var(ee) * B**2 * K
-        ES[t] = np.var(em) * B
-
-        print(f"\t{t + 1:>10} time steps...", end = "\r")
+    S = []
+    for i in range(I):
+        s = ising_step(C, N, M, B)
+        if (i + 1) in J:
+            S.append((i + 1, s))
+        print(f"\t{i + 1:>10} steps...", end = "\r")
 
     print("\n\n")
-    print("\t  completed time steps.   ")
+    print("\t  completed steps.   ")
     print("\n")
 
-    plot_ising_results({"Energy": ("$H$", EE), "Magnetization": ("$\\mathcal{M}$", abs(EM)), "Heat Capacity": ("$C_{V}$", EC), "Magnetic Susceptibility": ("$\\chi$", ES)}, T, "experiment_02")
+    plot_ising_states_separately(S, "experiment_02")
