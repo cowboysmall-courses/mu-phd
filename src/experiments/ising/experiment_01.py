@@ -1,13 +1,13 @@
 
-from experiments.ising import beta, ising_step, plot_ising_states_animation
+from experiments.ising import beta, ising_step, plot_animation
 
 import numpy as np
 
 
 def main() -> None:
-    I = 2000
-    N = 128
-    M = 128
+    I = 1000
+    N = 64
+    M = 64
 
     C = np.random.choice([-1, 1], size = (N, M))
     T = 0.5
@@ -17,13 +17,8 @@ def main() -> None:
     print("\tSimulation: The 2D Ising Model")
     print("\n")
 
-    S = []
-    for i in range(I):
-        S.append(ising_step(C, N, M, B))
-        print(f"\t{i + 1:>10} steps...", end = "\r")
+    plot_animation(ising_step, [C, B], I, "2D Ising Model", "experiment_01")
 
     print("\n\n")
     print("\t  completed steps.   ")
     print("\n")
-
-    plot_ising_states_animation(S, "experiment_01")

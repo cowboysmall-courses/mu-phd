@@ -1,5 +1,5 @@
 
-from typing import Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Tuple
 from pathlib import Path
 from numpy.typing import NDArray
 from matplotlib.animation import FuncAnimation
@@ -141,7 +141,7 @@ def accept(E: float, B: float) -> bool:
 
 
 
-def ising_step(C: NDArray, N: int, M: int, B: float) -> NDArray:
+def ising_step(C: NDArray, B: float) -> NDArray:
     """
 
         Ising Model step
@@ -163,9 +163,9 @@ def ising_step(C: NDArray, N: int, M: int, B: float) -> NDArray:
             the updated configuration matrix
 
     """
-    for _ in range(N * M):
-        r = np.random.randint(0, N)
-        c = np.random.randint(0, M)
+    for _ in range(math.prod(C.shape)):
+        r = np.random.randint(0, C.shape[0])
+        c = np.random.randint(0, C.shape[1])
 
         if accept(delta_energy(C, r, c), B):
             C[r, c] = -C[r, c]
@@ -176,36 +176,20 @@ def ising_step(C: NDArray, N: int, M: int, B: float) -> NDArray:
 
 
 
-def plot_ising_states_animation(S: List[NDArray], name: str = "experiment") -> None:
+
+
+
+def plot_states_grid(states: List[NDArray], name: str = "experiment") -> None:
     Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
 
-    plt.style.use("ggplot")
-    fig = plt.figure(figsize = (12, 12))
-
-    def animate(i: int) -> None:
-        fig.suptitle(f"Ising Model - Sweep {i + 1}")
-
-        plt.cla()
-        plt.imshow(S[i], interpolation = "none")
-        plt.gca().set_axis_off()
-
-    anim = FuncAnimation(fig, animate, frames = len(S), interval = 100)
-    anim.save(f"./output/experiments/ising/{name}.mp4", writer = "ffmpeg", fps = 30)
-
-    plt.close()
-
-
-def plot_ising_states_separately(S: List[NDArray], name: str = "experiment") -> None:
-    Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
-
-    size = len(S)
+    size = len(states)
 
     plt.style.use("ggplot")
     fig, axes = plt.subplots(math.ceil(size / 4), 4, figsize = (8, math.ceil(size / 4) * 2))
 
     fig.suptitle("Ising Model - Sweeps")
 
-    for i, s in enumerate(S):
+    for i, s in enumerate(states):
         axes[i // 4, i % 4].set_title(f"Sweep {s[0]}", fontsize = "small")
         axes[i // 4, i % 4].imshow(s[1], interpolation = "none")
 
@@ -218,7 +202,7 @@ def plot_ising_states_separately(S: List[NDArray], name: str = "experiment") -> 
     plt.close()
 
 
-def plot_ising_results(results: Dict[str, Tuple[str, NDArray]], temps: NDArray, name: str = "experiment") -> None:
+def plot_results_grid(results: Dict[str, Tuple[str, NDArray]], temps: NDArray, name: str = "experiment") -> None:
     Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
 
     plt.style.use("ggplot")
@@ -238,3 +222,28 @@ def plot_ising_results(results: Dict[str, Tuple[str, NDArray]], temps: NDArray, 
 
     plt.savefig(f"./output/experiments/ising/{name}.png")
     plt.close()
+
+
+
+
+
+
+def plot_animation(func: Callable[..., Any], args: List[Any], frames: int, title: str = "Title", name: str = "experiment") -> None:
+    Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
+
+    plt.style.use("ggplot")
+    fig = plt.figure(figsize = (12, 12))
+
+    def animate(i: int) -> None:
+        fig.suptitle(f"{title} - Frame {i + 1}")
+
+        plt.cla()
+        plt.imshow(func(*args), interpolation = "none")
+        plt.gca().set_axis_off()
+
+        print(f"\t{i + 1:>10} frames...", end = "\r")
+
+    anim = FuncAnimation(fig, animate, frames = frames, interval = 100)
+    anim.save(f"./output/experiments/ising/{name}.mp4", writer = "ffmpeg", fps = 30)
+    plt.close()
+

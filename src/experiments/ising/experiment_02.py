@@ -1,5 +1,5 @@
 
-from experiments.ising import beta, ising_step, plot_ising_states_separately
+from experiments.ising import beta, ising_step, plot_states_grid
 
 import numpy as np
 
@@ -21,7 +21,7 @@ def main() -> None:
 
     S = []
     for i in range(I):
-        s = ising_step(C, N, M, B)
+        s = ising_step(C, B)
         if (i + 1) in J:
             S.append((i + 1, s))
         print(f"\t{i + 1:>10} steps...", end = "\r")
@@ -30,4 +30,4 @@ def main() -> None:
     print("\t  completed steps.   ")
     print("\n")
 
-    plot_ising_states_separately(S, "experiment_02")
+    plot_states_grid(S, "experiment_02")

@@ -1,5 +1,5 @@
 
-from experiments.ising import beta, energy, ising_step, magnetization, plot_ising_results
+from experiments.ising import beta, energy, ising_step, magnetization, plot_results_grid
 
 import numpy as np
 
@@ -29,13 +29,13 @@ def main() -> None:
 
         # Equilibriate...
         for _ in range(I):
-            ising_step(C, N, M, B)
+            ising_step(C, B)
 
         # Measure...
         ee = []
         em = []
         for _ in range(J):
-            ising_step(C, N, M, B)
+            ising_step(C, B)
             ee.append(energy(C))
             em.append(magnetization(C))
 
@@ -58,4 +58,4 @@ def main() -> None:
         "Magnetic Susceptibility": ("$\\chi$", ES)
     }
 
-    plot_ising_results(R, T, "experiment_03")
+    plot_results_grid(R, T, "experiment_03")
