@@ -90,7 +90,8 @@ res-mfe-ss-dna = "research.mfe.ss_dna:main"
 
 exp-adleman = "experiments.adleman.experiment:main"
 
-exp-ising = "experiments.ising.experiment:main"
+exp-ising-01 = "experiments.ising.experiment_01:main"
+exp-ising-02 = "experiments.ising.experiment_02:main"
 
 exp-sdc-br-bitcopy = "experiments.sdc.bind_replace.bitcopy.experiment:main"
 exp-sdc-br-counter = "experiments.sdc.bind_replace.counter.experiment:main"
