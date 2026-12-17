@@ -1,11 +1,12 @@
 
-from typing import List
+from typing import Dict, List, Tuple
 from pathlib import Path
 from numpy.typing import NDArray
 from matplotlib.animation import FuncAnimation
 
 import numpy as np
 import matplotlib.pyplot as plt
+import math
 
 
 
@@ -23,31 +24,34 @@ def delta_energy(C: NDArray, r: int, c: int) -> float:
 
 
 def energy(C: NDArray) -> float:
-    N, M = C.shape
     R = np.roll(C, 1, axis = 0) + np.roll(C, -1, axis = 0) + np.roll(C, 1, axis = 1) + np.roll(C, -1, axis = 1)
-    return np.sum(-R * C) / (4 * N * M)
+    return np.sum(-R * C) / (4 * math.prod(C.shape))
 
 
 def magnetization(C: NDArray) -> float:
-    N, M = C.shape
-    return np.sum(C) / (N * M)
+    return np.sum(C) / math.prod(C.shape)
+
+
+def accept(E: float, B: float) -> bool:
+    return np.random.rand() < min(1, np.exp(-B * E))
 
 
 def ising_step(C: NDArray, N: int, M: int, B: float) -> NDArray:
-    for _ in range(N):
-        for _ in range(M):
-            r = np.random.randint(0, N)
-            c = np.random.randint(0, M)
+    for _ in range(N * M):
+        r = np.random.randint(0, N)
+        c = np.random.randint(0, M)
 
-            E = delta_energy(C, r, c)
-            if E <= 0 or np.random.rand() < np.exp(-B * E):
-                C[r, c] = -C[r, c]
+        if accept(delta_energy(C, r, c), B):
+            C[r, c] = -C[r, c]
 
     return np.copy(C)
 
 
 
-def plot_animation(S: List[NDArray], name: str = "experiment", show: bool = False) -> None:
+
+
+
+def plot_ising_animation(S: List[NDArray], name: str = "experiment", show: bool = False) -> None:
     Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
 
     plt.style.use("ggplot")
@@ -69,20 +73,23 @@ def plot_animation(S: List[NDArray], name: str = "experiment", show: bool = Fals
     plt.close()
 
 
-def plot_temp(results: List[NDArray], temps: NDArray, labels: List[str], name: str = "experiment") -> None:
+def plot_ising_results(results: Dict[str, Tuple[str, NDArray]], temps: NDArray, name: str = "experiment") -> None:
     Path("./output/experiments/ising").mkdir(parents = True, exist_ok = True)
 
-    size = len(results)
-
     plt.style.use("ggplot")
-    fig, axes = plt.subplots(size, figsize = (12, size * 4))
+    fig, axes = plt.subplots(2, 2, figsize = (12, 6))
 
-    fig.suptitle("Temperature Plots")
-    for result, label, ax in zip(results, labels, axes):
-        ax.set_xlabel("Temperature (T)")
-        ax.set_ylabel(label)
-        ax.plot(temps, result, label = label, color = "C2")
-        ax.legend()
+    fig.suptitle("Ising Model - Results")
+
+    for i, k in enumerate(results):
+        axes[i // 2, i % 2].set_title(k, fontsize = "small")
+        axes[i // 2, i % 2].set_xlabel("$T$", fontsize = "small")
+        axes[i // 2, i % 2].set_ylabel(results[k][0], fontsize = "small")
+        axes[i // 2, i % 2].plot(temps, results[k][1], label = results[k][0], color = "C2")
+        axes[i // 2, i % 2].axvline(x = 2.269, color = "red", label = "$T_{c}$")
+        axes[i // 2, i % 2].legend(fontsize = "small")
+
+    fig.tight_layout()
 
     plt.savefig(f"./output/experiments/ising/{name}.png")
     plt.close()

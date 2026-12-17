@@ -1,13 +1,13 @@
 
-from experiments.ising import beta, ising_step, plot_animation
+from experiments.ising import beta, ising_step, plot_ising_animation
 
 import numpy as np
 
 
 def main() -> None:
-    I = 1000
-    N = 64
-    M = 64
+    I = 2000
+    N = 128
+    M = 128
 
     C = np.random.choice([-1, 1], size = (N, M))
     T = 0.5
@@ -26,4 +26,4 @@ def main() -> None:
     print("\t  completed steps.   ")
     print("\n")
 
-    plot_animation(S, "experiment_01")
+    plot_ising_animation(S, "experiment_01")
