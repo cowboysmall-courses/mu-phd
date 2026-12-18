@@ -135,7 +135,8 @@ def accept(E: float, B: float) -> bool:
             accepted with the calculated probability
 
     """
-    return np.random.rand() < min(1, np.exp(-B * E))
+    # return np.random.rand() < min(1, np.exp(-B * E))
+    return E <= 0 or np.random.rand() < np.exp(-B * E)
 
 
 

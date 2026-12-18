@@ -24,6 +24,7 @@ class SDCSimulation(Simulation):
             [("CCTCTTCTCAGC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GGTCAGGATGAG"), ("CATCTCCGATCC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GAACGGAGTTGA")],
             [("CTCATCCTGACC", "AGCGCGGCGGGTGTGGTGGTTACG", "GGGTAGTGTGGAGAGGTGGG"), ("TCAACTCCGTTC", "AGCGCGGCGGGTGTGGTGGTTACG")]
         ]
+        self._tile_concentrations = np.full((self._scaffold_positions, max([len(position) for position in self._tileset])), 30, dtype = int)
         self._scaffolds = np.zeros((self._scaffold_concentration, self._scaffold_positions), dtype = int)
 
         self._rng = np.random.default_rng()
@@ -32,11 +33,38 @@ class SDCSimulation(Simulation):
             for j in range(self._scaffold_positions):
                 self._scaffolds[i, j] = self._rng.integers(1, len(self._tileset[j]) + 1)
 
+        print("\n")
         print(self._scaffolds)
+        print("\n")
+
+        print("\n")
+        print(self._tile_concentrations)
+        print("\n")
 
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
+        self.bind_replace()
+        self.bind_unbind()
+        # for i in range(self._scaffold_concentration):
+
+
+    def bind_unbind(self) -> None:
+        scaffold = np.random.randint(0, self._scaffolds.shape[0])
+        position = np.random.randint(0, self._scaffolds.shape[1])
+        if self._scaffolds[scaffold, position] == 0:
+            # bind
+            pass
+        else:
+            # unbind
+            # np.random.rand() <
+            pass
+
+
+    def bind_replace(self) -> None:
+        # position = np.random.randint(0, len(self._tileset))
+        # tile = np.random.randint(0, len(self._tileset[position]))
         pass
+
 
 
 
