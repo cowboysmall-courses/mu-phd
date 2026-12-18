@@ -6,38 +6,38 @@ import logging
 
 class Simulation:
 
-    def __init__(self):
+    def __init__(self, logging_level = logging.ERROR):
         logging.basicConfig()
         self._logger = logging.getLogger(__name__)
-        self._logger.setLevel(logging.INFO)
+        self._logger.setLevel(logging_level)
 
 
     def pre_run(self, data: Dict) -> None:
-        self._logger.info(">>> pre_run")
+        self._logger.debug(">>> pre_run")
 
     def pre_simulate(self, iteration: int, data: Dict) -> None:
-        self._logger.info(">>> pre_simulate")
+        self._logger.debug(">>> pre_simulate")
 
     def pre_step(self, iteration: int, timestep: int, data: Dict) -> None:
-        self._logger.info(">>> pre_step")
+        self._logger.debug(">>> pre_step")
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
         pass
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
-        self._logger.info(">>> post_step")
+        self._logger.debug(">>> post_step")
 
     def post_simulate(self, iteration: int, data: Dict) -> None:
-        self._logger.info(">>> post_simulate")
+        self._logger.debug(">>> post_simulate")
 
     def post_run(self, data: Dict) -> None:
-        self._logger.info(">>> post_run")
+        self._logger.debug(">>> post_run")
 
     def run(self, iterations: int, timesteps: int, data: Dict = {}) -> Dict:
         self.pre_run(data)
         try:
             for iteration in range(iterations):
-                self._logger.info(f">>> iteration {iteration + 1}")
+                self._logger.debug(f">>> iteration {iteration + 1}")
                 self.pre_simulate(iteration, data)
                 self.__simulate(iteration, timesteps, data)
                 self.post_simulate(iteration, data)
@@ -48,7 +48,7 @@ class Simulation:
 
     def __simulate(self, iteration: int, timesteps: int, data: Dict) -> None:
         for timestep in range(timesteps):
-            self._logger.info(f">>> iteration {iteration + 1} - timestep {timestep + 1}")
+            self._logger.debug(f">>> iteration {iteration + 1} - timestep {timestep + 1}")
             self.pre_step(iteration, timestep, data)
             self.step(iteration, timestep, data)
             self.post_step(iteration, timestep, data)
