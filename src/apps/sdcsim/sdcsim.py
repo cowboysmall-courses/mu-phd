@@ -54,7 +54,7 @@ class SDCSimulation(Simulation):
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
         self.bind_replace()
         self.bind_unbind()
-        # for i in range(self._scaffold_concentration):
+
 
 
     def bind_unbind(self) -> None:
@@ -68,6 +68,7 @@ class SDCSimulation(Simulation):
             # unbind
             # np.random.rand() <
             pass
+
 
 
     def bind_replace(self) -> None:

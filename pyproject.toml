@@ -40,79 +40,94 @@ dev = [
 
 
 
+
+
+
+
 [project.scripts]
-sdcsim = "sdc.sdcsim:main"
-
-
-seqgen-preprocess = "seqgen.preprocess:main"
-seqgen-analysis = "seqgen.analysis:main"
-seqgen-generate = "seqgen.generate:main"
+sdcsim = "apps.sdcsim.sdcsim:main"
 
 
 
-analysis-dna-ensemble-53-data01 = "analysis.dna.ensemble.energy_01:main"
-analysis-dna-ensemble-35-data01 = "analysis.dna.ensemble.energy_02:main"
-analysis-dna-ensemble-53-data02 = "analysis.dna.ensemble.energy_03:main"
-analysis-dna-ensemble-35-data02 = "analysis.dna.ensemble.energy_04:main"
-
-analysis-dna-energy-53-data01 = "analysis.dna.energy.energy_01:main"
-analysis-dna-energy-35-data01 = "analysis.dna.energy.energy_02:main"
-analysis-dna-energy-53-data02 = "analysis.dna.energy.energy_03:main"
-analysis-dna-energy-35-data02 = "analysis.dna.energy.energy_04:main"
-
-analysis-dna-entropy-53-data01 = "analysis.dna.entropy.energy_01:main"
-
-analysis-dna-raw-53-data01 = "analysis.dna.raw.energy_01:main"
-analysis-dna-raw-35-data01 = "analysis.dna.raw.energy_02:main"
-analysis-dna-raw-53-data02 = "analysis.dna.raw.energy_03:main"
-analysis-dna-raw-35-data02 = "analysis.dna.raw.energy_04:main"
-
-analysis-dna-stability-53-data01 = "analysis.dna.stability.energy_01:main"
-analysis-dna-stability-35-data01 = "analysis.dna.stability.energy_02:main"
-analysis-dna-stability-53-data02 = "analysis.dna.stability.energy_03:main"
-analysis-dna-stability-35-data02 = "analysis.dna.stability.energy_04:main"
+seqgen-analysis = "apps.seqgen.analysis:main"
+seqgen-generate = "apps.seqgen.generate:main"
+seqgen-preprocess = "apps.seqgen.preprocess:main"
 
 
 
-dp-coin-change-01 = "algorithms.dp.dp_coin_change_01:main"
-dp-coin-change-02 = "algorithms.dp.dp_coin_change_02:main"
-dp-knapsack-01 = "algorithms.dp.dp_knapsack_01:main"
-dp-knapsack-02 = "algorithms.dp.dp_knapsack_02:main"
-
-res-atam-xor = "research.atam.atam_xor:main"
-res-atam-counter = "research.atam.atam_counter:main"
-res-automata-r110 = "research.automata.cellular.rule_110:main"
-res-automata-r30 = "research.automata.cellular.rule_30:main"
-res-automata-r54 = "research.automata.cellular.rule_54:main"
-res-sdc-add = "research.sdc.sdc_add:main"
-res-sdc-parity = "research.sdc.sdc_parity:main"
-res-mfe-ss-dna = "research.mfe.ss_dna:main"
-
-exp-adleman = "experiments.adleman.experiment:main"
-
-exp-ising-01 = "experiments.ising.experiment_01:main"
-exp-ising-02 = "experiments.ising.experiment_02:main"
-exp-ising-03 = "experiments.ising.experiment_03:main"
-
-exp-sdc-br-bitcopy = "experiments.sdc.bind_replace.bitcopy.experiment:main"
-exp-sdc-br-counter = "experiments.sdc.bind_replace.counter.experiment:main"
-exp-sdc-br-hamilton = "experiments.sdc.bind_replace.hamilton.experiment:main"
-exp-sdc-br-parity = "experiments.sdc.bind_replace.parity.experiment:main"
-exp-sdc-bu-bitcopy = "experiments.sdc.bind_unbind.experiment:main"
+algorithms-dp-01 = "research.algorithms.dp.dp_coin_change_01:main"
+algorithms-dp-02 = "research.algorithms.dp.dp_coin_change_02:main"
+algorithms-dp-03 = "research.algorithms.dp.dp_knapsack_01:main"
+algorithms-dp-04 = "research.algorithms.dp.dp_knapsack_02:main"
 
 
-nupack-analysis-01 = "research.nupack.analysis.analysis_01:main"
-nupack-analysis-02 = "research.nupack.analysis.analysis_02:main"
-nupack-analysis-03 = "research.nupack.analysis.analysis_03:main"
 
-nupack-tutorial-complex-01 = "research.nupack.tutorial.complex_01:main"
-nupack-tutorial-complex-02 = "research.nupack.tutorial.complex_02:main"
-nupack-tutorial-complex-03 = "research.nupack.tutorial.complex_03:main"
-nupack-tutorial-complex-04 = "research.nupack.tutorial.complex_04:main"
-nupack-tutorial-complex-05 = "research.nupack.tutorial.complex_05:main"
+analysis-dna-energy-01 = "research.research.analysis.dna.energy.energy_01:main"
+analysis-dna-energy-02 = "research.analysis.dna.energy.energy_02:main"
+analysis-dna-energy-03 = "research.analysis.dna.energy.energy_03:main"
+analysis-dna-energy-04 = "research.analysis.dna.energy.energy_04:main"
 
-nupack-tutorial-tube-analysis-01 = "research.nupack.tutorial.tube_analysis_01:main"
-nupack-tutorial-tube-design-01 = "research.nupack.tutorial.tube_design_01:main"
+analysis-dna-ensemble-01 = "research.analysis.dna.ensemble.energy_01:main"
+analysis-dna-ensemble-02 = "research.analysis.dna.ensemble.energy_02:main"
+analysis-dna-ensemble-03 = "research.analysis.dna.ensemble.energy_03:main"
+analysis-dna-ensemble-04 = "research.analysis.dna.ensemble.energy_04:main"
 
-vienna-analysis-01 = "research.viennarna.analysis_01:main"
-vienna-analysis-02 = "research.viennarna.analysis_02:main"
+analysis-dna-entropy-01 = "research.analysis.dna.entropy.energy_01:main"
+
+analysis-dna-raw-01 = "research.analysis.dna.raw.energy_01:main"
+analysis-dna-raw-02 = "research.analysis.dna.raw.energy_02:main"
+analysis-dna-raw-03 = "research.analysis.dna.raw.energy_03:main"
+analysis-dna-raw-04 = "research.analysis.dna.raw.energy_04:main"
+
+analysis-dna-stability-01 = "research.analysis.dna.stability.energy_01:main"
+analysis-dna-stability-02 = "research.analysis.dna.stability.energy_02:main"
+analysis-dna-stability-03 = "research.analysis.dna.stability.energy_03:main"
+analysis-dna-stability-04 = "research.analysis.dna.stability.energy_04:main"
+
+
+
+nupack-analysis-01 = "research.libraries.nupack.analysis.analysis_01:main"
+nupack-analysis-02 = "research.libraries.nupack.analysis.analysis_02:main"
+nupack-analysis-03 = "research.libraries.nupack.analysis.analysis_03:main"
+
+nupack-tutorial-complex-01 = "research.libraries.nupack.tutorial.complex_01:main"
+nupack-tutorial-complex-02 = "research.libraries.nupack.tutorial.complex_02:main"
+nupack-tutorial-complex-03 = "research.libraries.nupack.tutorial.complex_03:main"
+nupack-tutorial-complex-04 = "research.libraries.nupack.tutorial.complex_04:main"
+nupack-tutorial-complex-05 = "research.libraries.nupack.tutorial.complex_05:main"
+
+nupack-tutorial-tube-analysis-01 = "research.libraries.nupack.tutorial.tube_analysis_01:main"
+
+nupack-tutorial-tube-design-01 = "research.libraries.nupack.tutorial.tube_design_01:main"
+
+
+
+vienna-analysis-01 = "research.libraries.viennarna.analysis_01:main"
+vienna-analysis-02 = "research.libraries.viennarna.analysis_02:main"
+
+
+
+proto-atam-01 = "research.proto.atam.atam_xor:main"
+proto-atam-02 = "research.proto.atam.atam_counter:main"
+
+proto-automata-01 = "research.proto.automata.cellular.rule_110:main"
+proto-automata-02 = "research.proto.automata.cellular.rule_30:main"
+proto-automata-03 = "research.proto.automata.cellular.rule_54:main"
+
+proto-sdc-01 = "research.proto.sdc.sdc_add:main"
+proto-sdc-02 = "research.proto.sdc.sdc_parity:main"
+
+
+
+simulations-adleman = "research.simulations.adleman.experiment:main"
+
+simulations-ising-01 = "research.simulations.ising.experiment_01:main"
+simulations-ising-02 = "research.simulations.ising.experiment_02:main"
+simulations-ising-03 = "research.simulations.ising.experiment_03:main"
+
+simulations-sdc-br-01 = "research.simulations.sdc.bind_replace.bitcopy.experiment:main"
+simulations-sdc-br-02 = "research.simulations.sdc.bind_replace.counter.experiment:main"
+simulations-sdc-br-03 = "research.simulations.sdc.bind_replace.hamilton.experiment:main"
+simulations-sdc-br-04 = "research.simulations.sdc.bind_replace.parity.experiment:main"
+
+simulations-sdc-bu-01 = "research.simulations.sdc.bind_unbind.experiment:main"

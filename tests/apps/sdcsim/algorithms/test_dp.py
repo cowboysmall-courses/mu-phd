@@ -1,7 +1,7 @@
 
-from sdc.algorithms.dp import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
-from sdc.domain.builders import TileBuilder
-from sdc.utils.files import read_sdc_tileset
+from apps.sdcsim.algorithms.dp import minimum_free_energy, minimum_free_energy_configuration, minimum_free_energy_probability, partition_function, free_energies
+from apps.sdcsim.domain.builders import TileBuilder
+from apps.sdcsim.utils.files import read_sdc_tileset
 
 import math
 

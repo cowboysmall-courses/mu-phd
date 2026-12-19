@@ -1,7 +1,7 @@
 
-from sdc.algorithms.graph import SDCGraph
-from sdc.domain.builders import TileBuilder
-from sdc.utils.files import read_sdc_tileset
+from apps.sdcsim.algorithms.graph import SDCGraph
+from apps.sdcsim.domain.builders import TileBuilder
+from apps.sdcsim.utils.files import read_sdc_tileset
 
 import math
 

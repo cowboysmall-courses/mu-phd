@@ -15,23 +15,30 @@ class Simulation:
     def pre_run(self, data: Dict) -> None:
         self._logger.debug(">>> pre_run")
 
+
     def pre_simulate(self, iteration: int, data: Dict) -> None:
         self._logger.debug(">>> pre_simulate")
+
 
     def pre_step(self, iteration: int, timestep: int, data: Dict) -> None:
         self._logger.debug(">>> pre_step")
 
+
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
         pass
+
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
         self._logger.debug(">>> post_step")
 
+
     def post_simulate(self, iteration: int, data: Dict) -> None:
         self._logger.debug(">>> post_simulate")
 
+
     def post_run(self, data: Dict) -> None:
         self._logger.debug(">>> post_run")
+
 
     def run(self, iterations: int, timesteps: int, data: Dict = {}) -> Dict:
         self.pre_run(data)
@@ -45,6 +52,7 @@ class Simulation:
             pass
         self.post_run(data)
         return data
+
 
     def __simulate(self, iteration: int, timesteps: int, data: Dict) -> None:
         for timestep in range(timesteps):

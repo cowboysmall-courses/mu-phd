@@ -1,6 +1,6 @@
 
-from sdc.domain.builders import ScaffoldBuilder, TileBuilder
-from sdc.domain.tile import NullTile
+from apps.sdcsim.domain.builders import ScaffoldBuilder, TileBuilder
+from apps.sdcsim.domain.tile import NullTile
 
 
 def test_get_positions__exits():

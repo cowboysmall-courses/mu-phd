@@ -1,7 +1,7 @@
 
 import math
 
-from sdc.thermodynamics.energy import delta_G
+from apps.sdcsim.thermodynamics.energy import delta_G
 
 
 def test_free_energy__no_mismatches():
