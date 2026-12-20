@@ -107,15 +107,15 @@ vienna-analysis-02 = "research.libraries.viennarna.analysis_02:main"
 
 
 
-proto-atam-01 = "research.proto.atam.atam_xor:main"
-proto-atam-02 = "research.proto.atam.atam_counter:main"
+prototypes-atam-01 = "research.prototypes.atam.atam_xor:main"
+prototypes-atam-02 = "research.prototypes.atam.atam_counter:main"
 
-proto-automata-01 = "research.proto.automata.cellular.rule_110:main"
-proto-automata-02 = "research.proto.automata.cellular.rule_30:main"
-proto-automata-03 = "research.proto.automata.cellular.rule_54:main"
+prototypes-automata-01 = "research.prototypes.automata.cellular.rule_110:main"
+prototypes-automata-02 = "research.prototypes.automata.cellular.rule_30:main"
+prototypes-automata-03 = "research.prototypes.automata.cellular.rule_54:main"
 
-proto-sdc-01 = "research.proto.sdc.sdc_add:main"
-proto-sdc-02 = "research.proto.sdc.sdc_parity:main"
+prototypes-sdc-01 = "research.prototypes.sdc.sdc_add:main"
+prototypes-sdc-02 = "research.prototypes.sdc.sdc_parity:main"
 
 
 

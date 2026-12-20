@@ -1,5 +1,5 @@
 
-from research.proto.atam import Tile, create_tile_grid, create_plot
+from research.prototypes.atam import Tile, create_tile_grid, create_plot
 
 
 def xor_tile(below: Tile, before: Tile) -> Tile:
@@ -13,4 +13,4 @@ def main() -> None:
     tiles  = create_tile_grid(64, xor_tile)
     values = [[tile.colour for tile in row[::-1]] for row in tiles[::-1]]
 
-    create_plot(values, "aTAM - XOR", "./output/research/proto/atam/experiment_xor.png")
+    create_plot(values, "aTAM - XOR", "./output/research/prototypes/atam/experiment_xor.png")

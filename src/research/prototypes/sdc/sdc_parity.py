@@ -1,5 +1,5 @@
 
-from research.proto.sdc import Tile, print_tiles
+from research.prototypes.sdc import Tile, print_tiles
 
 from typing import List
 

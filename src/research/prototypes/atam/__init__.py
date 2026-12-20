@@ -31,6 +31,6 @@ def create_tile_grid(dim: int, func: Callable[[Tile, Tile], Tile]) -> np.ndarray
 
 def create_plot(values: List[List[int]], title: str, path: str) -> None:
     plt.title(title)
-    plt.imshow(values, interpolation="none")
+    plt.imshow(values, interpolation = "none")
     plt.gca().set_axis_off()
     plt.savefig(path)

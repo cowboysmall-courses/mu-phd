@@ -1,7 +1,9 @@
 
 from itertools import repeat, starmap
-from typing import List, Any
+
 from collections.abc import Callable
+
+from typing import List, Any
 
 
 def repeat_function(function: Callable[..., Any], times: int | None = None, *args: Any) -> List[Any]:
