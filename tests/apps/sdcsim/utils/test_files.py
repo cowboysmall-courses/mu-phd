@@ -66,21 +66,21 @@ BITCOPY_11POS_1_TILES = [ [ TAN, TA1 ], [ TBN, TB0, TB1 ], [ TCN, TC0, TC1 ], [ 
 
 
 def test_write_read_json__bitcopy_04pos_0():
-    write_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json", BITCOPY_04POS_0_TILES)
-    assert read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_0.json") == BITCOPY_04POS_0_TILES
+    write_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_04pos_0.json", BITCOPY_04POS_0_TILES)
+    assert read_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_04pos_0.json") == BITCOPY_04POS_0_TILES
 
 def test_write_read_json__bitcopy_04pos_1():
-    write_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json", BITCOPY_04POS_1_TILES)
-    assert read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_04pos_1.json") == BITCOPY_04POS_1_TILES
+    write_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_04pos_1.json", BITCOPY_04POS_1_TILES)
+    assert read_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_04pos_1.json") == BITCOPY_04POS_1_TILES
 
 
 
 def test_write_read_json__bitcopy_11pos_0():
-    write_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_0.json", BITCOPY_11POS_0_TILES)
-    assert read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_0.json") == BITCOPY_11POS_0_TILES
+    write_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_11pos_0.json", BITCOPY_11POS_0_TILES)
+    assert read_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_11pos_0.json") == BITCOPY_11POS_0_TILES
 
 def test_write_read_json__bitcopy_11pos_1():
-    write_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_1.json", BITCOPY_11POS_1_TILES)
-    assert read_sdc_tileset("./data/sdc/1D/tiles/bitcopy_11pos_1.json") == BITCOPY_11POS_1_TILES
+    write_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_11pos_1.json", BITCOPY_11POS_1_TILES)
+    assert read_sdc_tileset("./data/sdcsim/1D/tiles/bitcopy_11pos_1.json") == BITCOPY_11POS_1_TILES
 
 
