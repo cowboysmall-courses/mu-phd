@@ -45,7 +45,10 @@ dev = [
 
 
 [project.scripts]
-sdcsim = "apps.sdcsim.sdcsim:main"
+sdcsim-01 = "apps.sdcsim.sdcsim_01:main"
+sdcsim-02 = "apps.sdcsim.sdcsim_02:main"
+sdcsim-03 = "apps.sdcsim.sdcsim_03:main"
+sdcsim-04 = "apps.sdcsim.sdcsim_04:main"
 
 
 
