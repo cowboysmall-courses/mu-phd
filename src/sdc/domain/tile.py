@@ -1,95 +1,136 @@
 
-from apps.sdcsim.domain.scaffold import Scaffold
-from apps.sdcsim.domain.tile import NullTile, Tile
-
+from utils.dna import complement
 
 from typing import Tuple
 
 
+class Tile:
 
-class ScaffoldBuilder:
-
-    def __init__(self, strand: str, position_size: int = 24, concentration: int = 1):
-        self.strand = strand
-        self.position_size = position_size
+    def __init__(self, layer: int, left: str, middle: str, right: str, concentration: int = 1):
+        self.layer = layer
+        self.left = left
+        self.middle = middle
+        self.right = right
         self.concentration = concentration
 
-        self._count = 0
+        self._left_c = complement(self.left)
+        self._middle_c = complement(self.middle)
+        self._right_c = complement(self.right)
 
 
 
-    def get_strand(self) -> str:
+    def get_layer(self) -> int:
         """
 
-            get the underlying strand of the scaffold
+            get the layer the tile occupies
+
+            Returns
+            -------
+            int
+                the layer the tile occupies
+
+        """
+        return self.layer
+
+    def get_left(self) -> str:
+        """
+
+            get the left compute domain
 
             Returns
             -------
             str
-                the underlying strand of the scaffold
+                the left compute domain
 
         """
-        return self.strand
+        return self.left
 
-    def get_position_size(self) -> int:
+    def get_left_complement(self) -> str:
         """
 
-            get the position size of the scaffold
+            get the complement of the left compute domain
 
             Returns
             -------
-            int
-                the position size of the scaffold
+            str
+                the complement of the left compute domain
 
         """
-        return self.position_size
+        return self._left_c
 
-    def get_concentration(self) -> int:
+    def get_middle(self) -> str:
         """
 
-            get the initial scaffold concentration
+            get the middle domain
 
             Returns
             -------
-            int
-                the initial scaffold concentration
+            str
+                the middle domain
 
         """
-        return self.concentration
+        return self.middle
 
-
-
-    def build(self) -> Scaffold:
+    def get_middle_complement(self) -> str:
         """
 
-            retrieves the next scaffold
+            get the complement of the middle domain
 
             Returns
             -------
-            Scaffold
-                the next scaffold
+            str
+                the complement of the middle domain
 
         """
-        assert self._count < self.concentration
+        return self._middle_c
 
-        strand = self.strand.replace(" ", "")[::-1]
-        positions = [strand[i:i + self.position_size] for i in range(0, len(strand), self.position_size)]
-        self._count += 1
+    def get_right(self) -> str:
+        """
 
-        return Scaffold(positions, self.concentration)
+            get the right compute domain
+
+            Returns
+            -------
+            str
+                the right compute domain
+
+        """
+        return self.right
+
+    def get_right_complement(self) -> str:
+        """
+
+            get the right compute domain
+
+            Returns
+            -------
+            str
+                the right compute domain
+
+        """
+        return self._right_c
 
 
 
     def __repr__(self):
-        return self.strand
+        return f"{self.layer}: {self.left}-{self.middle}-{self.right}"
 
     def __eq__(self, other):
-        if not isinstance(other, ScaffoldBuilder):
+        if not isinstance(other, Tile):
             return NotImplemented
-        return (self.strand, self.position_size, self.concentration) == (other.strand, other.position_size, other.concentration)
+        return (self.layer, self.left, self.middle, self.right) == (other.layer, other.left, other.middle, other.right)
 
     def __hash__(self):
-        return hash((self.strand, self.position_size, self.concentration))
+        return hash((self.layer, self.left, self.middle, self.right))
+
+
+
+
+class NullTile(Tile):
+
+    def __init__(self, layer: int):
+        super().__init__(layer, "", "", "")
+
 
 
 
@@ -195,28 +236,4 @@ class TileBuilder:
 
     def __hash__(self):
         return hash((self.layer, self.strand, self.layout, self.concentration))
-
-
-
-# class TileSetBuilder:
-
-#     def __init__(self, scaffoldbuilder: ScaffoldBuilder, tilebuilders: List[List[TileBuilder]]):
-#         self.scaffoldbuilder = scaffoldbuilder
-#         self.tilebuilders = tilebuilders
-
-
-#     def build(self) -> Tuple[ScaffoldBuilder, List[List[TileBuilder]]]:
-#         return self.scaffoldbuilder, self.tilebuilders
-
-
-#     def __repr__(self):
-#         return f"{self.scaffoldbuilder}\n\n{"\n".join(["\n".join([f"{builder}" for builder in layer]) for layer in self.tilebuilders])}"
-
-#     def __eq__(self, other):
-#         if not isinstance(other, TileSetBuilder):
-#             return NotImplemented
-#         return (self.tilebuilders) == (other.tilebuilders)
-
-#     def __hash__(self):
-#         return hash((self.tilebuilders))
 

@@ -2,18 +2,6 @@
     [
         {
             "layer": 0,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
-        {
-            "layer": 0,
             "strand": "TCTTTCCAGAGCCTAATTTGCCAG GCTGAGAAGAGG",
             "layout": [
                 0,
@@ -22,22 +10,22 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        }
-    ],
-    [
+            "__modulename__": "sdc.domain.tile"
+        },
         {
-            "layer": 1,
-            "strand": "",
+            "layer": 0,
+            "strand": "TCTTTCCAGAGCCTAATTTGCCAG GGCTTGGAAAGA",
             "layout": [
                 0,
-                0,
-                0
+                24,
+                12
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
+            "__modulename__": "sdc.domain.tile"
+        }
+    ],
+    [
         {
             "layer": 1,
             "strand": "CCTCTTCTCAGC AGCGTCCAATACTGCGGAATCGTC GGTCAGGATGAG",
@@ -48,7 +36,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 1,
@@ -60,22 +48,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 2,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 2,
             "strand": "CTCATCCTGACC ATAAATATTCATTGAATCCCCCTC GCTGAGAAGAGG",
@@ -86,7 +62,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 2,
@@ -98,22 +74,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 3,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 3,
             "strand": "CCTCTTCTCAGC AAATGCTTTAAACAGTTCAGAAAA GGTCAGGATGAG",
@@ -124,7 +88,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 3,
@@ -136,22 +100,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 4,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 4,
             "strand": "CTCATCCTGACC CGAGAATGACCATAAATCAAAAAT GCTGAGAAGAGG",
@@ -162,7 +114,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 4,
@@ -174,22 +126,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 5,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 5,
             "strand": "CCTCTTCTCAGC CAGGTCTTTACCCTGACTATTATA GGTCAGGATGAG",
@@ -200,7 +140,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 5,
@@ -212,22 +152,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 6,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 6,
             "strand": "CTCATCCTGACC GTCAGAAGCAAAGCGGATTGCATC GCTGAGAAGAGG",
@@ -238,7 +166,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 6,
@@ -250,22 +178,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 7,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 7,
             "strand": "CCTCTTCTCAGC AAAAAGATTAAGAGGAAGCCCGAA GGTCAGGATGAG",
@@ -276,7 +192,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 7,
@@ -288,22 +204,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 8,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 8,
             "strand": "CTCATCCTGACC AGACTTCAAATATCGCGTTTTAAT GCTGAGAAGAGG",
@@ -314,7 +218,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 8,
@@ -326,22 +230,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 9,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 9,
             "strand": "CCTCTTCTCAGC TCGAGCTTCAAAGCGAACCAGACC GGTCAGGATGAG",
@@ -352,7 +244,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 9,
@@ -364,22 +256,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 10,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 10,
             "strand": "CTCATCCTGACC GGAAGCAAACTCCAACAGGTCAGG GCTGAGAAGAGG",
@@ -390,7 +270,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 10,
@@ -402,22 +282,10 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ],
     [
-        {
-            "layer": 11,
-            "strand": "",
-            "layout": [
-                0,
-                0,
-                0
-            ],
-            "concentration": 1,
-            "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
-        },
         {
             "layer": 11,
             "strand": "CCTCTTCTCAGC ATTAGAGAGTACCTTTAATTGCTC GGGTAGTGTGGAGAGGTGGG",
@@ -428,7 +296,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         },
         {
             "layer": 11,
@@ -440,7 +308,7 @@
             ],
             "concentration": 1,
             "__classname__": "TileBuilder",
-            "__modulename__": "apps.sdcsim.domain.builders"
+            "__modulename__": "sdc.domain.tile"
         }
     ]
 ]

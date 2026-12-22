@@ -1,5 +1,5 @@
 
-from apps.sdcsim.domain.tile import Tile, NullTile
+from sdc.domain.tile import Tile, NullTile
 
 from typing import Dict, List
 
@@ -187,3 +187,88 @@ class Scaffold:
     def __hash__(self):
         return hash((self.positions, self.count))
 
+
+
+class ScaffoldBuilder:
+
+    def __init__(self, strand: str, position_size: int = 24, concentration: int = 1):
+        self.strand = strand
+        self.position_size = position_size
+        self.concentration = concentration
+
+        self._count = 0
+
+
+
+    def get_strand(self) -> str:
+        """
+
+            get the underlying strand of the scaffold
+
+            Returns
+            -------
+            str
+                the underlying strand of the scaffold
+
+        """
+        return self.strand
+
+    def get_position_size(self) -> int:
+        """
+
+            get the position size of the scaffold
+
+            Returns
+            -------
+            int
+                the position size of the scaffold
+
+        """
+        return self.position_size
+
+    def get_concentration(self) -> int:
+        """
+
+            get the initial scaffold concentration
+
+            Returns
+            -------
+            int
+                the initial scaffold concentration
+
+        """
+        return self.concentration
+
+
+
+    def build(self) -> Scaffold:
+        """
+
+            retrieves the next scaffold
+
+            Returns
+            -------
+            Scaffold
+                the next scaffold
+
+        """
+        assert self._count < self.concentration
+
+        strand = self.strand.replace(" ", "")[::-1]
+        positions = [strand[i:i + self.position_size] for i in range(0, len(strand), self.position_size)]
+        self._count += 1
+
+        return Scaffold(positions, self.concentration)
+
+
+
+    def __repr__(self):
+        return self.strand
+
+    def __eq__(self, other):
+        if not isinstance(other, ScaffoldBuilder):
+            return NotImplemented
+        return (self.strand, self.position_size, self.concentration) == (other.strand, other.position_size, other.concentration)
+
+    def __hash__(self):
+        return hash((self.strand, self.position_size, self.concentration))

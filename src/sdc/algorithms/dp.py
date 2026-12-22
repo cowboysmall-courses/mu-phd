@@ -1,14 +1,13 @@
 
-from apps.sdcsim.domain.tile import Tile
 from apps.sdcsim.thermodynamics import beta
 from apps.sdcsim.thermodynamics.energy import delta_G_m, delta_G_rl, delta_G_assoc
+
+from sdc.domain.tile import Tile
 
 from typing import Dict, List, Tuple
 
 import itertools
 import math
-
-
 
 
 def partition_function(tiles: List[List[Tile]], T: float) -> float:

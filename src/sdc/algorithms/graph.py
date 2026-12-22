@@ -1,6 +1,7 @@
 
 from apps.sdcsim.thermodynamics.energy import delta_G_m_pa, delta_G_rl_pa, delta_G_assoc
-from apps.sdcsim.domain.tile import Tile, NullTile
+
+from sdc.domain.tile import Tile, NullTile
 
 from collections import defaultdict
 

@@ -21,7 +21,7 @@ def main() -> None:
 
     data = SDCSimulation(scaffold, 1000, tileset, solution, 1, 500000).run()
 
-    plot_result(data["high"], data["low"], data["temperatures"], data["time"], "seqgen", "simulation_seqgen_01", "SDCSim - SeqGen Scaffold - High Output")
+    plot_result(data["high"], data["low"], data["temp"], data["time"], "seqgen", "simulation_seqgen_01", "SDCSim - SeqGen Scaffold - High Output")
 
     print("\n\n")
     print("\t  Simulation Completed.   ")

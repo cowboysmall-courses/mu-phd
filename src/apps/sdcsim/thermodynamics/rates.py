@@ -2,7 +2,7 @@
 from apps.sdcsim.thermodynamics import k_f, u_0, beta
 from apps.sdcsim.thermodynamics.energy import delta_G_rl, delta_G_m
 
-from apps.sdcsim.domain.tile import Tile
+from sdc.domain.tile import Tile
 
 import math
 

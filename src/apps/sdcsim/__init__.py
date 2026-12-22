@@ -34,11 +34,11 @@ class SDCSimulation(Simulation):
     def pre_run(self, data: Dict) -> None:
         data["high"] = []
         data["low"] = []
-        data["temperatures"] = np.linspace(80, 20, self._timesteps)
-        data["time"] = np.linspace(0, 4, self._timesteps)
+        data["temp"] = np.linspace(80, 20, self._timesteps)
+        data["time"] = np.linspace(0, self._duration, self._timesteps)
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
-        T = data["temperatures"][timestep]
+        T = data["temp"][timestep]
 
         if self._rng.random() < 0.5:
             self.bind_replace(273.15 + T)
@@ -141,18 +141,18 @@ class SDCSimulation(Simulation):
 
 
 
-def plot_result(high: List[float], low: List[float], temperature: list[float], timesteps: list[int], path:str, name: str, title: str = "Title") -> None:
+def plot_result(high: List[float], low: List[float], temperature: list[float], timesteps: list[float], path:str, name: str, title: str = "Title") -> None:
     Path(f"./output/apps/sdcsim/{path}").mkdir(parents = True, exist_ok = True)
 
     plt.style.use("ggplot")
     fig, ax1 = plt.subplots(figsize = (8, 5))
 
-    plt.title(title)
+    plt.title(title, fontsize = "small")
 
     ax1.grid(True)
-    ax1.set_xlabel("Time")
-    ax1.set_ylabel("Fluoresence")
-    ax1.set_ylim(0, 1.2)
+    ax1.set_xlabel("Time", fontsize = "small")
+    ax1.set_ylabel("Fluoresence", fontsize = "small")
+    ax1.set_ylim(0, 1.1)
     ax1.plot(timesteps, high, label = "High", color = "C2")
     ax1.plot(timesteps, low, label = "Low", color = "C3")
     ax1.legend()
@@ -160,8 +160,9 @@ def plot_result(high: List[float], low: List[float], temperature: list[float], t
 
     ax2 = ax1.twinx()
     ax2.grid(True)
-    ax2.set_ylabel("Temperature")
-    ax2.plot(timesteps, temperature, color = "red", linestyle = "dashed")
+    ax2.set_ylabel("Temperature", fontsize = "small", color = "C7")
+    ax2.tick_params(axis = "y", labelsize = "small", colors = "C7")
+    ax2.plot(timesteps, temperature, color = "C7", linestyle = "dashed")
 
     fig.tight_layout()
 

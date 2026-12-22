@@ -1,6 +1,7 @@
 
-from apps.sdcsim.domain.tile import NullTile, Tile
 from apps.sdcsim.thermodynamics import WCDB, MMDB, ATTA, INIT, SYMC, TATP
+
+from sdc.domain.tile import NullTile, Tile
 
 from utils.dna import is_self_complementary, reverse_complement
 
