@@ -23,7 +23,7 @@ class SDCSimulation(Simulation):
         self._timesteps = timesteps
 
         self._scaffold = "CGTAACCACCACACCCGCCGCGCT AACCACCACCAGAGCCGCCGCCAG TGAATCGGCCAACGCGCGGGGAGA CTGCGCGTAACCACCACACCCGCC GGGGCGCGAGCTGAAAAGGTGGCA".split(" ")[::-1]
-        self._scaffold_concentration = 10000
+        self._scaffold_concentration = 5000
         self._scaffold_positions = 5
         self._scaffolds = np.zeros((self._scaffold_concentration, self._scaffold_positions), dtype = int)
 
@@ -32,7 +32,7 @@ class SDCSimulation(Simulation):
             [("CCTCTTCTCAGC", "GGCGGGTGTGGTGGTTACGCGCAG", "GGTCAGGATGAG", 1), ("CATCTCCGATCC", "GGCGGGTGTGGTGGTTACGCGCAG", "GAACGGAGTTGA", 1)],
             [("CTCATCCTGACC", "TCTCCCCGCGCGTTGGCCGATTCA", "GCTGAGAAGAGG", 2), ("TCAACTCCGTTC", "TCTCCCCGCGCGTTGGCCGATTCA", "GGATCGGAGATG", 2)],
             [("CCTCTTCTCAGC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GGTCAGGATGAG", 3), ("CATCTCCGATCC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GAACGGAGTTGA", 3)],
-            [("TCAACTCCGTTC", "AGCGCGGCGGGTGTGGTGGTTACG", "------------", 4), ("CTCATCCTGACC", "AGCGCGGCGGGTGTGGTGGTTACG", "GGGTAGTGTGGAGAGGTGGG", 4)]
+            [("CTCATCCTGACC", "AGCGCGGCGGGTGTGGTGGTTACG", "GGGTAGTGTGGAGAGGTGGG", 4), ("TCAACTCCGTTC", "AGCGCGGCGGGTGTGGTGGTTACG", "------------", 4)]
         ]
         self._tile_concentrations = np.full((self._scaffold_positions, max([len(position) for position in self._tileset])), 3000, dtype = int)
 
@@ -47,12 +47,22 @@ class SDCSimulation(Simulation):
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
         T = data["temperatures"][timestep]
-        self.bind_replace(T)
-        self.bind_unbind(T)
+
+        if  self._rng.random() < 0.5:
+            self.bind_replace(273.15 + T)
+        else:
+            self.bind_unbind(273.15 + T)
 
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
         data["fluoresence"].append(1 - (np.count_nonzero(self._scaffolds[:, -1] == 2) / self._scaffold_concentration))
+
+
+    # def post_run(self, data: Dict) -> None:
+    #     print("\n")
+    #     print(self._scaffolds)
+    #     print("\n")
+
 
 
 
@@ -68,7 +78,6 @@ class SDCSimulation(Simulation):
             # bind
             self._scaffolds[s, p] = i + 1
         else:
-            # replace
             t = self._tileset[p][i]
             u = self._tileset[p][self._scaffolds[s, p] - 1]
 
@@ -87,6 +96,7 @@ class SDCSimulation(Simulation):
                     n += 1 if self.is_mismatched(u[2], r[0]) else 0
 
                 if m <= n:
+                    # replace
                     self._scaffolds[s, p] = i + 1
 
 
@@ -101,7 +111,6 @@ class SDCSimulation(Simulation):
             # bind
             self._scaffolds[s, p] = self.tile_index(p) + 1
         else:
-            # unbind
             t = self._tileset[p][self._scaffolds[s, p] - 1]
 
             E = self.delta_G_m(t[1], self._scaffold[p], T)
@@ -115,6 +124,7 @@ class SDCSimulation(Simulation):
                 E += self.delta_G_lr(t[2], r[0], T)
 
             if self._rng.random() < np.exp(beta(T) * E):
+                # unbind
                 self._scaffolds[s, p] = 0
 
 
@@ -127,6 +137,7 @@ class SDCSimulation(Simulation):
 
     def tile_index(self, position: int) -> int:
         return self._rng.integers(0, len(self._tileset[position])).item()
+
 
 
     def is_mismatched(self, l: str, r: str) -> bool:
@@ -150,8 +161,8 @@ class SDCSimulation(Simulation):
 
 
 def main() -> None:
-    data = SDCSimulation(1, 1500000).run()
-    plot_result(data["fluoresence"], data["temperatures"], list(range(1500000)), "basic", "simulation_01", "Results")
+    data = SDCSimulation(1, 3000000).run()
+    plot_result(data["fluoresence"], data["temperatures"], list(range(3000000)), "basic", "simulation_01", "Results")
 
 
 
@@ -163,7 +174,7 @@ def plot_result(fluoresence: List[float], temperature: list[float], timesteps: l
 
     plt.title(title)
 
-    # ax1.grid(True)
+    ax1.grid(True)
     ax1.set_xlabel("Timestep")
     ax1.set_ylabel("Fluoresence")
     ax1.set_ylim(0, 1.2)
@@ -171,6 +182,7 @@ def plot_result(fluoresence: List[float], temperature: list[float], timesteps: l
 
 
     ax2 = ax1.twinx()
+    ax2.grid(True)
     ax2.set_ylabel("Temperature")
     ax2.plot(timesteps, temperature, color = "red", linestyle = "dashed")
 
