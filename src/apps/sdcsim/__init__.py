@@ -31,11 +31,13 @@ class SDCSimulation(Simulation):
 
         self._duration = duration
 
+
     def pre_run(self, data: Dict) -> None:
         data["high"] = []
         data["low"] = []
         data["temp"] = np.linspace(80, 20, self._timesteps)
         data["time"] = np.linspace(0, self._duration, self._timesteps)
+
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
         T = data["temp"][timestep]
@@ -44,6 +46,7 @@ class SDCSimulation(Simulation):
             self.bind_replace(273.15 + T)
         else:
             self.bind_unbind(273.15 + T)
+
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
         data["high"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffold_concentration))
@@ -150,9 +153,9 @@ def plot_result(high: List[float], low: List[float], temperature: list[float], t
     plt.title(title, fontsize = "small")
 
     ax1.grid(True)
-    ax1.set_xlabel("Time", fontsize = "small")
+    ax1.set_xlabel("Time (Hours)", fontsize = "small")
     ax1.set_ylabel("Fluoresence", fontsize = "small")
-    ax1.set_ylim(0, 1.1)
+    ax1.set_ylim(-0.1, 1.1)
     ax1.plot(timesteps, high, label = "High", color = "C2")
     ax1.plot(timesteps, low, label = "Low", color = "C3")
     ax1.legend()
@@ -162,7 +165,7 @@ def plot_result(high: List[float], low: List[float], temperature: list[float], t
     ax2.grid(True)
     ax2.set_ylabel("Temperature", fontsize = "small", color = "C7")
     ax2.tick_params(axis = "y", labelsize = "small", colors = "C7")
-    ax2.plot(timesteps, temperature, color = "C7", linestyle = "dashed")
+    ax2.plot(timesteps, temperature, linestyle = "dashed", color = "C7")
 
     fig.tight_layout()
 
