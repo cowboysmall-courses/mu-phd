@@ -1,5 +1,5 @@
 
-from apps.sdcsim.thermodynamics import k_f, beta
+from apps.sdcsim.thermodynamics import k_f, u_0, beta
 from apps.sdcsim.thermodynamics.energy import delta_G_rl, delta_G_m
 
 from apps.sdcsim.domain.tile import Tile
@@ -50,4 +50,4 @@ def rate_detach(left: Tile, middle: Tile, right: Tile, T: float) -> float:
             the detachment rate
 
     """
-    return k_f * math.exp( beta(T) * (delta_G_rl(left, middle, T) + delta_G_m(middle, T) + delta_G_rl(middle, right, T)) )
+    return k_f * u_0 * math.exp( beta(T) * (delta_G_rl(left, middle, T) + delta_G_m(middle, T) + delta_G_rl(middle, right, T)) )

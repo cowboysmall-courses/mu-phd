@@ -1,33 +1,31 @@
 
-import logging
-
 from utils.dna import reverse_complement
-from utils.simulations import Simulation, SimulationException
+from utils.simulations import Simulation
 
-from typing import Callable, Dict, Generator, List, Tuple
+from pathlib import Path
+from typing import Dict, List, Tuple
 
-from apps.sdcsim.thermodynamics import energy
+from apps.sdcsim.thermodynamics import energy, beta, k_f, u_0
 
-from apps.sdcsim.domain.scaffold import Scaffold
-from apps.sdcsim.domain.tile import Tile
-
+import matplotlib.pyplot as plt
 import numpy as np
+
+import logging
 
 
 class SDCSimulation(Simulation):
 
-    def __init__(self):
-        super().__init__()
-
+    def __init__(self, iterations: int, timesteps: int):
+        super().__init__(iterations, timesteps, logging.ERROR)
 
         self._rng = np.random.default_rng()
 
+        self._timesteps = timesteps
 
         self._scaffold = "CGTAACCACCACACCCGCCGCGCT AACCACCACCAGAGCCGCCGCCAG TGAATCGGCCAACGCGCGGGGAGA CTGCGCGTAACCACCACACCCGCC GGGGCGCGAGCTGAAAAGGTGGCA".split(" ")[::-1]
-        self._scaffold_concentration = 10
+        self._scaffold_concentration = 10000
         self._scaffold_positions = 5
         self._scaffolds = np.zeros((self._scaffold_concentration, self._scaffold_positions), dtype = int)
-
 
         self._tileset = [
             [("------------", "TGCCACCTTTTCAGCTCGCGCCCC", "GCTGAGAAGAGG", 0)],
@@ -36,71 +34,149 @@ class SDCSimulation(Simulation):
             [("CCTCTTCTCAGC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GGTCAGGATGAG", 3), ("CATCTCCGATCC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GAACGGAGTTGA", 3)],
             [("TCAACTCCGTTC", "AGCGCGGCGGGTGTGGTGGTTACG", "------------", 4), ("CTCATCCTGACC", "AGCGCGGCGGGTGTGGTGGTTACG", "GGGTAGTGTGGAGAGGTGGG", 4)]
         ]
-        self._tile_concentrations = np.full((self._scaffold_positions, max([len(position) for position in self._tileset])), 30, dtype = int)
+        self._tile_concentrations = np.full((self._scaffold_positions, max([len(position) for position in self._tileset])), 3000, dtype = int)
+
+        self._solution  = np.full(self._scaffold_positions, 1, dtype = int)
 
 
-        for i in range(self._scaffold_concentration):
-            for j in range(self._scaffold_positions):
-                self._scaffolds[i, j] = self._rng.integers(1, len(self._tileset[j]) + 1)
 
-
-        print("\n")
-        print(self._scaffolds)
-        print("\n")
-
-        print("\n")
-        print(self._tile_concentrations)
-        print("\n")
-
-
+    def pre_run(self, data: Dict) -> None:
+        data["fluoresence"] = []
+        data["temperatures"] = np.linspace(80, 20, self._timesteps)
 
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
-        self.bind_replace()
-        self.bind_unbind()
+        T = data["temperatures"][timestep]
+        self.bind_replace(T)
+        self.bind_unbind(T)
+
+
+    def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
+        data["fluoresence"].append(1 - (np.count_nonzero(self._scaffolds[:, -1] == 2) / self._scaffold_concentration))
 
 
 
-    def bind_unbind(self) -> None:
-        scaffold = self._rng.integers(0, self._scaffolds.shape[0])
-        position = self._rng.integers(0, self._scaffolds.shape[1])
+    def bind_replace(self, T: float) -> None:
+        s, p = self.scaffold_position()
 
-        if self._scaffolds[scaffold, position] == 0:
+        if (self._scaffolds[s] == self._solution).all():
+            return
+
+        i = self.tile_index(p)
+
+        if self._scaffolds[s, p] == 0:
             # bind
-            pass
+            self._scaffolds[s, p] = i + 1
+        else:
+            # replace
+            t = self._tileset[p][i]
+            u = self._tileset[p][self._scaffolds[s, p] - 1]
+
+            if t != u:
+                m = 0
+                n = 0
+
+                if p > 0:
+                    l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
+                    m += 1 if self.is_mismatched(l[2], t[0]) else 0
+                    n += 1 if self.is_mismatched(l[2], u[0]) else 0
+
+                if p < self._scaffold_positions - 1:
+                    r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
+                    m += 1 if self.is_mismatched(t[2], r[0]) else 0
+                    n += 1 if self.is_mismatched(u[2], r[0]) else 0
+
+                if m <= n:
+                    self._scaffolds[s, p] = i + 1
+
+
+
+    def bind_unbind(self, T: float) -> None:
+        s, p = self.scaffold_position()
+
+        if (self._scaffolds[s] == self._solution).all():
+            return
+
+        if self._scaffolds[s, p] == 0:
+            # bind
+            self._scaffolds[s, p] = self.tile_index(p) + 1
         else:
             # unbind
-            # np.random.rand() <
-            pass
+            t = self._tileset[p][self._scaffolds[s, p] - 1]
+
+            E = self.delta_G_m(t[1], self._scaffold[p], T)
+
+            if p > 0:
+                l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
+                E += self.delta_G_lr(l[2], t[0], T)
+
+            if p < self._scaffold_positions - 1:
+                r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
+                E += self.delta_G_lr(t[2], r[0], T)
+
+            if self._rng.random() < np.exp(beta(T) * E):
+                self._scaffolds[s, p] = 0
 
 
 
-    def bind_replace(self) -> None:
-        # position = np.random.randint(0, len(self._tileset))
-        # tile = np.random.randint(0, len(self._tileset[position]))
-        pass
+    def scaffold_position(self) -> Tuple[int, int]:
+        scaffold = self._rng.integers(0, self._scaffolds.shape[0]).item()
+        position = self._rng.integers(0, self._scaffolds.shape[1]).item()
+        return (scaffold, position)
 
+
+    def tile_index(self, position: int) -> int:
+        return self._rng.integers(0, len(self._tileset[position])).item()
 
 
     def is_mismatched(self, l: str, r: str) -> bool:
         return l != reverse_complement(r)
 
 
+    def delta_G_m(self, t: str, s: str, T: float) -> float:
+        return energy.delta_G(t, s, T)
+
+
     def delta_G_lr(self, l: str, r: str, T: float) -> float:
-        r = reverse_complement(r)
-        if l != r:
+        if self.is_mismatched(l, r):
             return 0
         else:
             return energy.delta_G(l, r, T)
 
 
-    def delta_G_m(self, t: str, s: str, T: float) -> float:
-        return energy.delta_G(t, s, T)
+
 
 
 
 
 def main() -> None:
-    SDCSimulation().run(2, 10)
+    data = SDCSimulation(1, 1500000).run()
+    plot_result(data["fluoresence"], data["temperatures"], list(range(1500000)), "basic", "simulation_01", "Results")
+
+
+
+def plot_result(fluoresence: List[float], temperature: list[float], timesteps: list[int], path:str, name: str, title: str = "Title") -> None:
+    Path(f"./output/apps/sdcsim/{path}").mkdir(parents = True, exist_ok = True)
+
+    plt.style.use("ggplot")
+    fig, ax1 = plt.subplots(figsize = (8, 5))
+
+    plt.title(title)
+
+    # ax1.grid(True)
+    ax1.set_xlabel("Timestep")
+    ax1.set_ylabel("Fluoresence")
+    ax1.set_ylim(0, 1.2)
+    ax1.plot(timesteps, fluoresence, color = "C2")
+
+
+    ax2 = ax1.twinx()
+    ax2.set_ylabel("Temperature")
+    ax2.plot(timesteps, temperature, color = "red", linestyle = "dashed")
+
+    fig.tight_layout()
+
+    plt.savefig(f"./output/apps/sdcsim/{path}/{name}.png")
+    plt.close()
 
 
