@@ -18,128 +18,87 @@ class SDCSimulation(Simulation):
     def __init__(self, scaffold: List[LiteralString], scaffold_concentration: int, tileset: List[List[Tuple]], solution: List[int], iterations: int, timesteps: int, duration: int = 4):
         super().__init__(iterations, timesteps, logging.ERROR)
 
-        self._rng = np.random.default_rng()
-
-        self._scaffold = scaffold
-        self._scaffold_concentration = scaffold_concentration
-        self._scaffold_positions = len(scaffold) - 1
-        self._scaffolds = np.zeros((self._scaffold_concentration, self._scaffold_positions), dtype = int)
-
-        self._tileset = tileset
-
-        self._solution = np.array(solution, dtype = int)
-
-        self._duration = duration
+        self._scaffold  = scaffold
+        self._scaffolds = np.zeros((scaffold_concentration, len(scaffold) - 1), dtype = int)
+        self._tileset   = tileset
+        self._solution  = np.array(solution, dtype = int)
+        self._duration  = duration
 
 
     def pre_run(self, data: Dict) -> None:
         data["high"] = []
-        data["low"] = []
+        data["low"]  = []
         data["temp"] = np.linspace(80, 20, self._timesteps)
         data["time"] = np.linspace(0, self._duration, self._timesteps)
 
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
-        T = data["temp"][timestep]
+        s = self._rng.integers(0, self._scaffolds.shape[0]).item()
+        p = self._rng.integers(0, self._scaffolds.shape[1]).item()
+        t = self._rng.integers(0, len(self._tileset[p])).item()
 
-        if self._rng.random() < 0.5:
-            self.bind_replace(273.15 + T)
+        if (self._scaffolds[s] == self._solution).all():
+            return
+
+        if self._scaffolds[s, p] == 0:
+            # bind
+            self._scaffolds[s, p] = t + 1
         else:
-            self.bind_unbind(273.15 + T)
+            if self._rng.random() < 0.5:
+                # replace
+                self.__replace(s, p, t)
+            else:
+                # unbind
+                self.__unbind(s, p, 273.15 + data["temp"][timestep])
 
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
-        data["high"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffold_concentration))
-        data["low"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffold_concentration))
+        data["high"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffolds.shape[0]))
+        data["low"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffolds.shape[0]))
 
 
 
-    def bind_replace(self, T: float) -> None:
-        s, p = self.scaffold_position()
+    def __replace(self, s: int, p: int, t: int) -> None:
+        c = self._tileset[p][t]
+        b = self._tileset[p][self._scaffolds[s, p] - 1]
 
-        if (self._scaffolds[s] == self._solution).all():
-            return
+        if c == b: return
 
-        i = self.tile_index(p)
+        m = 0
+        n = 0
 
-        if self._scaffolds[s, p] == 0:
-            # bind
-            self._scaffolds[s, p] = i + 1
-        else:
-            t = self._tileset[p][i]
-            u = self._tileset[p][self._scaffolds[s, p] - 1]
+        if p > 0:
+            l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
+            m += l[2] != reverse_complement(c[0])
+            n += l[2] != reverse_complement(b[0])
 
-            if t != u:
-                m = 0
-                n = 0
+        if p < len(self._scaffold) - 2:
+            r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
+            m += c[2] != reverse_complement(r[0])
+            n += b[2] != reverse_complement(r[0])
 
-                if p > 0:
-                    l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
-                    m += 1 if self.is_mismatched(l[2], t[0]) else 0
-                    n += 1 if self.is_mismatched(l[2], u[0]) else 0
-
-                if p < self._scaffold_positions - 1:
-                    r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
-                    m += 1 if self.is_mismatched(t[2], r[0]) else 0
-                    n += 1 if self.is_mismatched(u[2], r[0]) else 0
-
-                if m < n:
-                    # replace
-                    self._scaffolds[s, p] = i + 1
+        if m < n:
+            # replace
+            self._scaffolds[s, p] = t + 1
 
 
+    def __unbind(self, s: int, p: int, T: float) -> None:
+        b = self._tileset[p][self._scaffolds[s, p] - 1]
 
-    def bind_unbind(self, T: float) -> None:
-        s, p = self.scaffold_position()
+        E = energy.delta_G(b[1], self._scaffold[p], T)
 
-        if (self._scaffolds[s] == self._solution).all():
-            return
+        if p > 0:
+            l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
+            E += 0 if l[2] != reverse_complement(b[0]) else energy.delta_G(l[2], b[0], T)
 
-        if self._scaffolds[s, p] == 0:
-            # bind
-            self._scaffolds[s, p] = self.tile_index(p) + 1
-        else:
-            t = self._tileset[p][self._scaffolds[s, p] - 1]
+        if p < len(self._scaffold) - 2:
+            r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
+            E += 0 if b[2] != reverse_complement(r[0]) else energy.delta_G(b[2], r[0], T)
 
-            E = self.delta_G_m(t[1], self._scaffold[p], T)
+        if self._rng.random() < np.exp(beta(T) * E):
+            # unbind
+            self._scaffolds[s, p] = 0
 
-            if p > 0:
-                l = self._tileset[p - 1][self._scaffolds[s, p - 1] - 1]
-                E += self.delta_G_lr(l[2], t[0], T)
-
-            if p < self._scaffold_positions - 1:
-                r = self._tileset[p + 1][self._scaffolds[s, p + 1] - 1]
-                E += self.delta_G_lr(t[2], r[0], T)
-
-            if self._rng.random() < np.exp(beta(T) * E):
-                # unbind
-                self._scaffolds[s, p] = 0
-
-
-
-    def scaffold_position(self) -> Tuple[int, int]:
-        scaffold = self._rng.integers(0, self._scaffolds.shape[0]).item()
-        position = self._rng.integers(0, self._scaffolds.shape[1]).item()
-        return (scaffold, position)
-
-    def tile_index(self, position: int) -> int:
-        return self._rng.integers(0, len(self._tileset[position])).item()
-
-
-
-    def is_mismatched(self, l: str, r: str) -> bool:
-        return l != reverse_complement(r)
-
-
-    def delta_G_m(self, t: str, s: str, T: float) -> float:
-        return energy.delta_G(t, s, T)
-
-
-    def delta_G_lr(self, l: str, r: str, T: float) -> float:
-        if self.is_mismatched(l, r):
-            return 0
-        else:
-            return energy.delta_G(l, r, T)
 
 
 

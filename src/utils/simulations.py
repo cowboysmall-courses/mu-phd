@@ -1,12 +1,16 @@
 
 from typing import Dict
 
+import numpy as np
+
 import logging
 
 
 class Simulation:
 
     def __init__(self, iterations: int, timesteps: int, logging_level):
+        self._rng = np.random.default_rng()
+
         self._iterations = iterations
         self._timesteps  = timesteps
 
