@@ -26,10 +26,10 @@ class SDCSimulation(Simulation):
 
 
     def pre_run(self, data: Dict) -> None:
-        data["high"] = []
-        data["low"]  = []
-        data["temp"] = np.linspace(80, 20, self._timesteps)
-        data["time"] = np.linspace(0, self._duration, self._timesteps)
+        data["hi"]    = []
+        data["lo"]    = []
+        data["temp"]  = np.linspace(80, 20, self._timesteps)
+        data["steps"] = np.linspace(0, self._duration, self._timesteps)
 
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:
@@ -37,12 +37,15 @@ class SDCSimulation(Simulation):
         p = self._rng.integers(0, self._scaffolds.shape[1]).item()
         t = self._rng.integers(0, len(self._tileset[p])).item()
 
+        # if scaffold is the desired solution
         if (self._scaffolds[s] == self._solution).all():
             return
 
+        # if scaffold position is unoccupied
         if self._scaffolds[s, p] == 0:
             # bind
             self._scaffolds[s, p] = t + 1
+        # if the scaffold position is occupied
         else:
             if self._rng.random() < 0.5:
                 # replace
@@ -53,8 +56,8 @@ class SDCSimulation(Simulation):
 
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
-        data["high"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffolds.shape[0]))
-        data["low"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffolds.shape[0]))
+        data["hi"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffolds.shape[0]))
+        data["lo"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffolds.shape[0]))
 
 
 
@@ -102,8 +105,7 @@ class SDCSimulation(Simulation):
 
 
 
-
-def plot_result(high: List[float], low: List[float], temperature: list[float], timesteps: list[float], path:str, name: str, title: str = "Title") -> None:
+def plot_result(data: Dict[str, List], path:str, name: str, title: str = "Title") -> None:
     Path(f"./output/apps/sdcsim/{path}").mkdir(parents = True, exist_ok = True)
 
     plt.style.use("ggplot")
@@ -113,10 +115,10 @@ def plot_result(high: List[float], low: List[float], temperature: list[float], t
 
     ax1.grid(True)
     ax1.set_xlabel("Time (Hours)", fontsize = "small")
-    ax1.set_ylabel("Fluoresence", fontsize = "small")
+    ax1.set_ylabel("Fluoresence",  fontsize = "small")
     ax1.set_ylim(-0.1, 1.1)
-    ax1.plot(timesteps, high, label = "High", color = "C2")
-    ax1.plot(timesteps, low, label = "Low", color = "C3")
+    ax1.plot(data["steps"], data["hi"], label = "High", color = "C2")
+    ax1.plot(data["steps"], data["lo"], label = "Low",  color = "C3")
     ax1.legend()
 
 
@@ -124,7 +126,7 @@ def plot_result(high: List[float], low: List[float], temperature: list[float], t
     ax2.grid(True)
     ax2.set_ylabel("Temperature", fontsize = "small", color = "C7")
     ax2.tick_params(axis = "y", labelsize = "small", colors = "C7")
-    ax2.plot(timesteps, temperature, linestyle = "dashed", color = "C7")
+    ax2.plot(data["steps"], data["temp"], linestyle = "dashed", color = "C7")
 
     fig.tight_layout()
 
