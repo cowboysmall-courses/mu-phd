@@ -1,7 +1,7 @@
 
 import math
 
-from apps.sdcsim.thermodynamics.energy import delta_G
+from dnalib.energy import delta_G
 
 
 def test_free_energy__no_mismatches():

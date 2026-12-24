@@ -1,8 +1,9 @@
 
-from typing import Dict, List, Set, Tuple
+from dnalib.utils import reverse_complements
 
-from apps.seqgen import read_data, write_compute, Type
-from utils.dna import reverse_complements
+from seqgen import read_data, write_compute, Type
+
+from typing import Dict, List, Set, Tuple
 
 import bisect
 

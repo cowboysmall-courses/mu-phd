@@ -7,6 +7,15 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+members = [
+    "dnalib",
+    "mu-phd",
+    "sdcsim",
+    "seqgen",
+    "simule",
+]
+
 [[package]]
 name = "colorama"
 version = "0.4.6"
@@ -67,6 +76,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/81/e1/56027a71e31b02ddc
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1e/77/dc8c558f7593132cf8fefec57c4f60c83b16941c574ac5f619abb3ae7933/dill-0.4.1-py3-none-any.whl", hash = "sha256:1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d", size = 120019, upload-time = "2026-01-19T02:36:55.663Z" },
 ]
+
+[[package]]
+name = "dnalib"
+version = "0.1.0"
+source = { editable = "packages/dnalib" }
 
 [[package]]
 name = "et-xmlfile"
@@ -280,12 +294,16 @@ name = "mu-phd"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "dnalib" },
     { name = "levenshtein" },
     { name = "matplotlib" },
     { name = "nuad" },
     { name = "nupack" },
     { name = "pandas" },
+    { name = "sdcsim" },
     { name = "seaborn" },
+    { name = "seqgen" },
+    { name = "simule" },
     { name = "viennarna" },
 ]
 
@@ -296,12 +314,16 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "dnalib", editable = "packages/dnalib" },
     { name = "levenshtein", specifier = ">=0.27.5" },
     { name = "matplotlib", specifier = ">=3.10.9" },
     { name = "nuad", specifier = ">=0.4.6" },
     { name = "nupack", index = "https://dna.hamilton.ie/pypi/simple/" },
     { name = "pandas", specifier = ">=3.0.5" },
+    { name = "sdcsim", editable = "packages/sdcsim" },
     { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "seqgen", editable = "packages/seqgen" },
+    { name = "simule", editable = "packages/simule" },
     { name = "viennarna", specifier = ">=2.8.0" },
 ]
 
@@ -689,6 +711,21 @@ wheels = [
 ]
 
 [[package]]
+name = "sdcsim"
+version = "0.1.0"
+source = { editable = "packages/sdcsim" }
+dependencies = [
+    { name = "dnalib" },
+    { name = "simule" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dnalib", editable = "packages/dnalib" },
+    { name = "simule", editable = "packages/simule" },
+]
+
+[[package]]
 name = "seaborn"
 version = "0.13.2"
 source = { registry = "https://pypi.org/simple" }
@@ -701,6 +738,16 @@ sdist = { url = "https://files.pythonhosted.org/packages/86/59/a451d7420a77ab0b9
 wheels = [
     { url = "https://files.pythonhosted.org/packages/83/11/00d3c3dfc25ad54e731d91449895a79e4bf2384dc3ac01809010ba88f6d5/seaborn-0.13.2-py3-none-any.whl", hash = "sha256:636f8336facf092165e27924f223d3c62ca560b1f2bb5dff7ab7fad265361987", size = 294914, upload-time = "2024-01-25T13:21:49.598Z" },
 ]
+
+[[package]]
+name = "seqgen"
+version = "0.1.0"
+source = { editable = "packages/seqgen" }
+
+[[package]]
+name = "simule"
+version = "0.1.0"
+source = { editable = "packages/simule" }
 
 [[package]]
 name = "tabulate"

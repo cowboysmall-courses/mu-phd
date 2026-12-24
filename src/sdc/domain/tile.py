@@ -1,5 +1,5 @@
 
-from utils.dna import complement
+from dnalib.utils import complement
 
 from typing import Tuple
 

@@ -1,18 +1,20 @@
 
-import random
+from research.simulations.sdc import Scaffold, Tile
 
-import matplotlib.pyplot as plt
+from simule import Simulation
 
 from typing import List, Dict
 
-from research.simulations.sdc import Scaffold, Tile
+import matplotlib.pyplot as plt
 
-from utils.simulations import Simulation
+import logging
+import random
 
 
 class SDCBindReplaceSimulation(Simulation):
 
-    def __init__(self, scaffolds: int, anchor: Tile, tiles: List[Tile], solution: List[Tile]):
+    def __init__(self, scaffolds: int, anchor: Tile, tiles: List[Tile], solution: List[Tile], iterations: int, timesteps: int):
+        super().__init__(iterations, timesteps, logging.ERROR)
         self._scaffolds = [Scaffold(len(solution)) for _ in range(scaffolds)]
         self._anchor = anchor
         self._tiles = tiles

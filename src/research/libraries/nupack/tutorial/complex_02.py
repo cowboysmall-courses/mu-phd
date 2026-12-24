@@ -3,7 +3,7 @@ from nupack import Complex, Model, Strand, complex_analysis
 
 from utils.nupack import structure_free_energy, ensemble_free_energy
 
-from apps.sdcsim.thermodynamics.energy import delta_G
+from dnalib.energy import delta_G
 
 
 TRANSLATOR = str.maketrans("ATGC", "TACG")

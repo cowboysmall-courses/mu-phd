@@ -4,7 +4,6 @@ from sdc.domain.tile import Tile, NullTile
 from typing import Dict, List
 
 
-
 class Scaffold:
 
     def __init__(self, positions: List[str], concentration: int = 1):

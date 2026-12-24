@@ -1,8 +1,10 @@
 
 from utils.nupack import structure_free_energy
-from utils.dna import reverse_complement, read_dna_from_file
 
-from apps.seqgen import create_filesystem, write_data
+from dnalib.utils import reverse_complement
+from dnalib.files import read_dna_from_file
+
+from seqgen import create_filesystem, write_data
 
 
 def main() -> None:

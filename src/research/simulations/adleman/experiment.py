@@ -1,8 +1,9 @@
 
-import random
-
 from research.simulations.adleman import create_vertex_strands, create_edge_strands, create_paths
-from utils.dna import complements
+
+from dnalib.utils import complements
+
+import random
 
 
 VERTS  = 7

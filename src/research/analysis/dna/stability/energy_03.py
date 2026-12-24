@@ -1,8 +1,9 @@
 
 from utils.nupack import ensemble_free_energy, minimum_free_energy
-from utils.dna import read_dna_from_file
-from research.analysis.dna import plot_result
 
+from dnalib.files import read_dna_from_file
+
+from research.analysis.dna import plot_result
 
 
 def main() -> None:

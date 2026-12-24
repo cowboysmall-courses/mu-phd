@@ -1,8 +1,10 @@
 
 from utils.nupack import ensemble_free_energy
-from utils.dna import reverse_complement, read_dna_from_file
-from research.analysis.dna import plot_results_together
 
+from dnalib.utils import reverse_complement
+from dnalib.files import read_dna_from_file
+
+from research.analysis.dna import plot_results_together
 
 
 def main() -> None:

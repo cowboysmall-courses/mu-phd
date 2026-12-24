@@ -1,7 +1,7 @@
 
 from utils.nupack import structure_free_energy
 
-from apps.sdcsim.thermodynamics.energy import delta_G
+from dnalib.energy import delta_G
 
 from research.libraries.nupack.analysis import plot_result
 

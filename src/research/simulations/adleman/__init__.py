@@ -1,9 +1,9 @@
 
-from typing import List, Tuple
-
 from utils.functions import repeat_function
-from utils.dna import complement, generate_strand
 
+from dnalib.utils import complement, generate_strand
+
+from typing import List, Tuple
 
 
 def create_vertex_strands(length: int, count: int) -> List[str]:

@@ -1,8 +1,8 @@
 
-from apps.sdcsim.thermodynamics import beta
-from apps.sdcsim.thermodynamics.energy import delta_G_m, delta_G_rl, delta_G_assoc
-
+from sdc.utils.energy import delta_G_m, delta_G_rl, delta_G_assoc
 from sdc.domain.tile import Tile
+
+from dnalib import beta
 
 from typing import Dict, List, Tuple
 

@@ -72,5 +72,3 @@ class Simulation:
 
 class SimulationException(Exception):
     pass
-
-

@@ -14,7 +14,7 @@ def main() -> None:
     print("\n")
 
     iters = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_01, TILES, SOLUTION_01).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_01, TILES, SOLUTION_01, iters, TIMESTEPS).run()
 
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of Hamiltonian Path Computation", "sdc", "bind_replace", "hamilton")

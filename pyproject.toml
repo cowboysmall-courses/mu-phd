@@ -15,6 +15,10 @@ dependencies = [
     "pandas>=3.0.5",
     "seaborn>=0.13.2",
     "viennarna>=2.8.0",
+    "simule",
+    "dnalib",
+    "sdcsim",
+    "seqgen"
 ]
 
 [build-system]
@@ -32,6 +36,13 @@ explicit = true
 [tool.uv.sources]
 nupack = { index = "hamilton" }
 kithairon-link = { index = "hamilton" }
+simule = { workspace = true }
+dnalib = { workspace = true }
+sdcsim = { workspace = true }
+seqgen = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
 
 [dependency-groups]
 dev = [
@@ -52,9 +63,9 @@ sdcsim-04 = "apps.sdcsim.sdcsim_04:main"
 
 
 
-seqgen-analysis = "apps.seqgen.analysis:main"
-seqgen-generate = "apps.seqgen.generate:main"
-seqgen-preprocess = "apps.seqgen.preprocess:main"
+# seqgen-analysis = "apps.seqgen.analysis:main"
+# seqgen-generate = "apps.seqgen.generate:main"
+# seqgen-preprocess = "apps.seqgen.preprocess:main"
 
 
 

@@ -1,7 +1,7 @@
 
 from statistics import mean, median, stdev, variance
 
-from apps.seqgen import read_data
+from seqgen import read_data
 
 
 def main() -> None:

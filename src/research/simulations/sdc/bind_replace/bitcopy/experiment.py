@@ -14,7 +14,7 @@ def main() -> None:
     print("\n")
 
     iters = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR, TILES, SOLUTION).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR, TILES, SOLUTION, iters, TIMESTEPS).run()
 
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of BitCopy Computation", "sdc", "bind_replace", "bitcopy")

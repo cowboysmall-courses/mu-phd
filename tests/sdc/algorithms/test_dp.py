@@ -6,8 +6,6 @@ from sdc.utils.files import read_sdc_tileset
 import math
 
 
-
-
 TA0 = TileBuilder(0,  "TCTTTCCAGAGCCTAATTTGCCAG GCTGAGAAGAGG", (0, 24, 12)).build()                       #  A0*
 TA1 = TileBuilder(0,  "TCTTTCCAGAGCCTAATTTGCCAG GGCTTGGAAAGA", (0, 24, 12)).build()                       #  A2*
 TB0 = TileBuilder(1,  "CCTCTTCTCAGC AGCGTCCAATACTGCGGAATCGTC GGTCAGGATGAG").build()                       # 0B0*

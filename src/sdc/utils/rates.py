@@ -1,8 +1,8 @@
 
-from apps.sdcsim.thermodynamics import k_f, u_0, beta
-from apps.sdcsim.thermodynamics.energy import delta_G_rl, delta_G_m
-
+from sdc.utils.energy import delta_G_rl, delta_G_m
 from sdc.domain.tile import Tile
+
+from dnalib import k_f, u_0, beta
 
 import math
 

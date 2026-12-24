@@ -18,27 +18,27 @@ def main() -> None:
 
     print("\tFirst Computation: 0 -> 4")
     print()
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_01, TILES, SOLUTION_01).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_01, TILES, SOLUTION_01, iters, TIMESTEPS).run()
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of Counter Computation: 0 -> 4", "sdc", "bind_replace", "counter", "experiment_01")
 
 
     print("\tSecond Computation: 2 -> 6")
     print()
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_02, TILES, SOLUTION_02).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_02, TILES, SOLUTION_02, iters, TIMESTEPS).run()
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of Counter Computation: 2 -> 6", "sdc", "bind_replace", "counter", "experiment_02")
 
 
     print("\tThird Computation: 4 -> 0")
     print()
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_03, TILES, SOLUTION_03).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_03, TILES, SOLUTION_03, iters, TIMESTEPS).run()
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of Counter Computation: 4 -> 0", "sdc", "bind_replace", "counter", "experiment_03")
 
 
     print("\tFourth Computation: 6 -> 2")
     print()
-    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_04, TILES, SOLUTION_04).run(iters, TIMESTEPS)
+    data  = SDCBindReplaceSimulation(SCAFFOLDS, ANCHOR_04, TILES, SOLUTION_04, iters, TIMESTEPS).run()
     print_results(iters, SCAFFOLDS, data)
     plot_results(iters, SCAFFOLDS, TIMESTEPS, data, "SDC (Bind / Replace) - Time Evolution of Counter Computation: 6 -> 2", "sdc", "bind_replace", "counter", "experiment_04")

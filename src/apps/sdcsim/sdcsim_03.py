@@ -1,5 +1,6 @@
 
-from apps.sdcsim import SDCSimulation, plot_result
+from sdcsim.onedsdc import OneDSDCSimulation
+from sdcsim.plots import plot_result
 
 
 def main() -> None:
@@ -19,7 +20,7 @@ def main() -> None:
     print("\tSDCSim - SeqGen Scaffold - High Output")
     print("\n")
 
-    data = SDCSimulation(scaffold, 1000, tileset, solution, 1, 500000).run()
+    data = OneDSDCSimulation(scaffold, 1000, tileset, solution, 1, 500000).run()
     plot_result(data, "seqgen", "simulation_seqgen_01", "SDCSim - SeqGen Scaffold - High Output")
 
     print("\n\n")

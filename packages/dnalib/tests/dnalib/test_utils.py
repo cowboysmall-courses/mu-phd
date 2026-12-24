@@ -1,5 +1,5 @@
 
-from utils.dna import complement, is_self_complementary
+from dnalib.utils import complement, is_self_complementary
 
 
 def test_complement():

@@ -4,9 +4,6 @@ import importlib
 
 from typing import List
 
-# from sdc.tile import Tile
-# from sdc.builders import TileSetBuilder
-
 
 C_NAME = "__classname__"
 M_NAME = "__modulename__"
