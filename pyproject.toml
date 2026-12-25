@@ -63,16 +63,10 @@ sdcsim-04 = "apps.sdcsim.sdcsim_04:main"
 
 
 
-# seqgen-analysis = "apps.seqgen.analysis:main"
-# seqgen-generate = "apps.seqgen.generate:main"
-# seqgen-preprocess = "apps.seqgen.preprocess:main"
-
-
-
 algorithms-dp-01 = "research.algorithms.dp.dp_coin_change_01:main"
 algorithms-dp-02 = "research.algorithms.dp.dp_coin_change_02:main"
 algorithms-dp-03 = "research.algorithms.dp.dp_knapsack_01:main"
-algorithms-dp-04 = "research.algorithms.dp.dp_knapsack_02:main"
+algorithms-dp-04 = "research.algorithms.dp.dp_longest_common_subsequence_01:main"
 
 
 
