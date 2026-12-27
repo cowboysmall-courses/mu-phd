@@ -5,7 +5,7 @@ from dnalib.utils import reverse_complement
 from dnalib.energy import delta_G
 from dnalib import beta
 
-from typing import Dict, List, LiteralString, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
 
@@ -14,7 +14,7 @@ import logging
 
 class OneDSDCSimulation(Simulation):
 
-    def __init__(self, scaffold: List[LiteralString], scaffold_concentration: int, tileset: List[List[Tuple]], solution: List[int], iterations: int, timesteps: int, duration: int = 4):
+    def __init__(self, scaffold: Sequence[str], scaffold_concentration: int, tileset: List[List[Tuple]], solution: List[int], iterations: int, timesteps: int, duration: int = 4):
         super().__init__(iterations, timesteps, logging.ERROR)
 
         self._scaffold  = scaffold
