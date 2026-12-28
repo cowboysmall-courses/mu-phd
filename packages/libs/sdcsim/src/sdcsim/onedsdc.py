@@ -14,26 +14,31 @@ import logging
 
 class OneDSDCSimulation(Simulation):
 
-    def __init__(self, scaffold: Sequence[str], scaffold_concentration: int, tileset: List[List[Tuple]], solution: List[int], iterations: int, timesteps: int, duration: int = 4):
-        super().__init__(iterations, timesteps, logging.ERROR)
+    def __init__(self, scaffold: Tuple[str, int], tileset: List[List[Tuple]], solution: List[int], duration: int = 4):
+        super().__init__(logging.ERROR)
 
-        self._scaffold  = scaffold
-        self._scaffolds = np.zeros((scaffold_concentration, len(scaffold) - 1), dtype = int)
+        self._scaffold  = scaffold[0].split(" ")[::-1]
+        self._scaffolds = np.zeros((scaffold[1], len(scaffold) - 1), dtype = int)
         self._tileset   = tileset
         self._solution  = np.array(solution, dtype = int)
         self._duration  = duration
 
 
-    def pre_run(self, data: Dict) -> None:
-        data["hi"]    = []
-        data["lo"]    = []
-        data["temp"]  = np.linspace(80, 20, self._timesteps)
-        data["steps"] = np.linspace(0, self._duration, self._timesteps)
+    def pre_run(self, iterations, timesteps, data: Dict) -> None:
+        data["hi"] = []
+        data["lo"] = []
+
+        for iteration in range(iterations):
+            data["hi"][iteration] = []
+            data["lo"][iteration] = []
+
+        data["temp"]  = np.linspace(80, 20, timesteps)
+        data["steps"] = np.linspace(0, self._duration, timesteps)
 
 
     def post_step(self, iteration: int, timestep: int, data: Dict) -> None:
-        data["hi"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffolds.shape[0]))
-        data["lo"].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffolds.shape[0]))
+        data["hi"][iteration].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 1) / self._scaffolds.shape[0]))
+        data["lo"][iteration].append(1 - (np.count_nonzero(self._scaffolds[:, -2] == 2) / self._scaffolds.shape[0]))
 
 
     def step(self, iteration: int, timestep: int, data: Dict) -> None:

@@ -8,18 +8,15 @@ import logging
 
 class Simulation:
 
-    def __init__(self, iterations: int, timesteps: int, logging_level):
-        self._rng = np.random.default_rng()
-
-        self._iterations = iterations
-        self._timesteps  = timesteps
-
+    def __init__(self, logging_level):
         logging.basicConfig()
         self._logger = logging.getLogger(__name__)
         self._logger.setLevel(logging_level)
 
+        self._rng = np.random.default_rng()
 
-    def pre_run(self, data: Dict) -> None:
+
+    def pre_run(self, iterations: int, timesteps: int, data: Dict) -> None:
         self._logger.debug(">>> pre_run")
 
 
@@ -43,26 +40,26 @@ class Simulation:
         self._logger.debug(">>> post_simulate")
 
 
-    def post_run(self, data: Dict) -> None:
+    def post_run(self, iterations: int, timesteps: int, data: Dict) -> None:
         self._logger.debug(">>> post_run")
 
 
-    def run(self, data: Dict = {}) -> Dict:
-        self.pre_run(data)
+    def run(self, iterations: int, timesteps: int, data: Dict = {}) -> Dict:
+        self.pre_run(iterations, timesteps, data)
         try:
-            for iteration in range(self._iterations):
+            for iteration in range(iterations):
                 self._logger.debug(f">>> iteration {iteration + 1}")
                 self.pre_simulate(iteration, data)
-                self.__simulate(iteration, data)
+                self.__simulate(iteration, timesteps, data)
                 self.post_simulate(iteration, data)
         except SimulationException:
             pass
-        self.post_run(data)
+        self.post_run(iterations, timesteps, data)
         return data
 
 
-    def __simulate(self, iteration: int, data: Dict) -> None:
-        for timestep in range(self._timesteps):
+    def __simulate(self, iteration: int, timesteps: int, data: Dict) -> None:
+        for timestep in range(timesteps):
             self._logger.debug(f">>> iteration {iteration + 1} - timestep {timestep + 1}")
             self.pre_step(iteration, timestep, data)
             self.step(iteration, timestep, data)

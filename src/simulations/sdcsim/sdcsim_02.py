@@ -4,14 +4,13 @@ from sdcsim.plots import plot_result
 
 
 def main() -> None:
-    scaffold = "CGTAACCACCACACCCGCCGCGCT AACCACCACCAGAGCCGCCGCCAG TGAATCGGCCAACGCGCGGGGAGA CTGCGCGTAACCACCACACCCGCC GGGGCGCGAGCTGAAAAGGTGGCA".split(" ")[::-1]
+    scaffold = ("CGTAACCACCACACCCGCCGCGCT AACCACCACCAGAGCCGCCGCCAG TGAATCGGCCAACGCGCGGGGAGA CTGCGCGTAACCACCACACCCGCC GGGGCGCGAGCTGAAAAGGTGGCA", 1000)
     tileset = [
         [("------------", "TGCCACCTTTTCAGCTCGCGCCCC", "GCTGAGAAGAGG", 0, 20000)],
         # [("------------", "TGCCACCTTTTCAGCTCGCGCCCC", "GGCTTGGAAAGA", 0, 20000)],
         [("CCTCTTCTCAGC", "GGCGGGTGTGGTGGTTACGCGCAG", "GGTCAGGATGAG", 1, 20000), ("TCTTTCCAAGCC", "GGCGGGTGTGGTGGTTACGCGCAG", "AATGGTGGCATT", 1, 20000)],
         [("CTCATCCTGACC", "TCTCCCCGCGCGTTGGCCGATTCA", "GCTGAGAAGAGG", 2, 20000), ("AATGCCACCATT", "TCTCCCCGCGCGTTGGCCGATTCA", "GGCTTGGAAAGA", 2, 20000)],
         [("CCTCTTCTCAGC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GGGTAGTGTGGAGAGGTGGG", 3, 20000), ("TCTTTCCAAGCC", "CTGGCGGCGGCTCTGGTGGTGGTT", "------------", 3, 20000)],
-
         # [("TTGGGATGCGAAGGGATGGT", "AGCGCGGCGGGTGTGGTGGTTACG", 4, 1000)]
     ]
     solution = [1, 1, 1, 1]
@@ -20,7 +19,7 @@ def main() -> None:
     print("\tSDCSim - Paper Scaffold - Low Output")
     print("\n")
 
-    data = OneDSDCSimulation(scaffold, 1000, tileset, solution, 1, 500000).run()
+    data = OneDSDCSimulation(scaffold, tileset, solution).run(1, 500000)
     plot_result(data, "paper", "simulation_paper_02", "SDCSim - Paper Scaffold - Low Output")
 
     print("\n\n")
