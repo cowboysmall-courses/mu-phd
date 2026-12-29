@@ -47,8 +47,8 @@ class Simulation:
     def run(self, iterations: int, timesteps: int, data: Dict = {}) -> Dict:
         self.pre_run(iterations, timesteps, data)
         try:
-            for iteration in range(iterations):
-                self._logger.debug(f">>> iteration {iteration + 1}")
+            for iteration in range(1, iterations + 1):
+                self._logger.debug(f">>> iteration {iteration}")
                 self.pre_simulate(iteration, data)
                 self.__simulate(iteration, timesteps, data)
                 self.post_simulate(iteration, data)
@@ -59,8 +59,8 @@ class Simulation:
 
 
     def __simulate(self, iteration: int, timesteps: int, data: Dict) -> None:
-        for timestep in range(timesteps):
-            self._logger.debug(f">>> iteration {iteration + 1} - timestep {timestep + 1}")
+        for timestep in range(1, timesteps + 1):
+            self._logger.debug(f">>> iteration {iteration} - timestep {timestep}")
             self.pre_step(iteration, timestep, data)
             self.step(iteration, timestep, data)
             self.post_step(iteration, timestep, data)

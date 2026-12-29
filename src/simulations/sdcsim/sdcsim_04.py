@@ -1,10 +1,12 @@
 
 from sdcsim.onedsdc import OneDSDCSimulation
 from sdcsim.plots import plot_result
+from sdcsim.temperature import Protocol, Stage
 
 
 def main() -> None:
     scaffold = ("CGTAACCACCACACCCGCCGCGCT AACCACCACCAGAGCCGCCGCCAG TGAATCGGCCAACGCGCGGGGAGA CTGCGCGTAACCACCACACCCGCC GGGGCGCGAGCTGAAAAGGTGGCA", 1000)
+
     tileset = [
         [("------------", "TCTTTCCAGAGCCTAATTTGCCAG", "GCTGAGAAGAGG", 0, 20000)],
         # [("------------", "TCTTTCCAGAGCCTAATTTGCCAG", "GGCTTGGAAAGA", 0, 20000)],
@@ -13,15 +15,23 @@ def main() -> None:
         [("CCTCTTCTCAGC", "AAATGCTTTAAACAGTTCAGAAAA", "GGGTAGTGTGGAGAGGTGGG", 3, 20000), ("TCTTTCCAAGCC", "AAATGCTTTAAACAGTTCAGAAAA", "------------", 3, 20000)],
         # [("TTGGGATGCGAAGGGATGGT", "CGAGAATGACCATAAATCAAAAAT", 4, 1000)]
     ]
+
+    proto = Protocol([
+        Stage(80, 80,  25000, 0.25),
+        Stage(80, 20, 225000, 3.25),
+        Stage(20, 20,  50000, 0.5)
+    ])
+
     solution = [1, 1, 1, 1]
+
 
     print("\n")
     print("\tSDCSim - SeqGen Scaffold - Low Output")
     print("\n")
 
-    data = OneDSDCSimulation(scaffold, tileset, solution).run(1, 500000)
-    plot_result(data, "seqgen", "simulation_seqgen_02", "SDCSim - SeqGen Scaffold - Low Output")
+    data = OneDSDCSimulation(scaffold, tileset, proto, solution).run(1, proto.get_steps())
+    plot_result(data[1]["hi"], data[1]["lo"], proto.get_times(), proto.get_temperatures(), "seqgen", "simulation_seqgen_02", "SDCSim - SeqGen Scaffold - Low Output")
 
-    print("\n\n")
-    print("\t  Simulation Completed.   ")
+    print("\n")
+    print("\tSimulation Completed.")
     print("\n")
