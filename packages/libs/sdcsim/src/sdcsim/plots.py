@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from typing import Dict, List
+from typing import List
 
 import matplotlib.pyplot as plt
 

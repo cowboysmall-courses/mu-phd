@@ -6,7 +6,7 @@ import numpy as np
 import logging
 
 
-class Simulation:
+class DiscreteTimeSimulation:
 
     def __init__(self, logging_level):
         logging.basicConfig()

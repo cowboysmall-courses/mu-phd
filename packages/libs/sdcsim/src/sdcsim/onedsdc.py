@@ -1,5 +1,5 @@
 
-from simule import Simulation
+from simule import DiscreteTimeSimulation
 
 from sdcsim.temperature import Protocol
 
@@ -7,14 +7,14 @@ from dnalib.utils import reverse_complement
 from dnalib.energy import delta_G
 from dnalib import beta
 
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Tuple
 
 import numpy as np
 
 import logging
 
 
-class OneDSDCSimulation(Simulation):
+class OneDSDCSimulation(DiscreteTimeSimulation):
 
     def __init__(self, scaffold: Tuple[str, int], tileset: List[List[Tuple]], protocol: Protocol, solution: List[int]):
         super().__init__(logging.ERROR)
