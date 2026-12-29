@@ -18,6 +18,7 @@ dependencies = [
     "simule",
     "dnalib",
     "sdcsim",
+    "sdcssa",
     "sdcdom",
     "sdcalg",
     "seqgen"
@@ -41,6 +42,7 @@ kithairon-link = { index = "hamilton" }
 simule = { workspace = true }
 dnalib = { workspace = true }
 sdcsim = { workspace = true }
+sdcssa = { workspace = true }
 sdcdom = { workspace = true }
 sdcalg = { workspace = true }
 seqgen = { workspace = true }
@@ -153,3 +155,5 @@ simulations-sdcsim-01 = "simulations.sdcsim.sdcsim_01:main"
 simulations-sdcsim-02 = "simulations.sdcsim.sdcsim_02:main"
 simulations-sdcsim-03 = "simulations.sdcsim.sdcsim_03:main"
 simulations-sdcsim-04 = "simulations.sdcsim.sdcsim_04:main"
+
+simulations-sdcssa-01 = "simulations.sdcssa.sdcssa_01:main"

@@ -14,6 +14,7 @@ members = [
     "sdcalg",
     "sdcdom",
     "sdcsim",
+    "sdcssa",
     "seqgen",
     "simule",
 ]
@@ -305,6 +306,7 @@ dependencies = [
     { name = "sdcalg" },
     { name = "sdcdom" },
     { name = "sdcsim" },
+    { name = "sdcssa" },
     { name = "seaborn" },
     { name = "seqgen" },
     { name = "simule" },
@@ -327,6 +329,7 @@ requires-dist = [
     { name = "sdcalg", editable = "packages/libs/sdcalg" },
     { name = "sdcdom", editable = "packages/libs/sdcdom" },
     { name = "sdcsim", editable = "packages/libs/sdcsim" },
+    { name = "sdcssa", editable = "packages/libs/sdcssa" },
     { name = "seaborn", specifier = ">=0.13.2" },
     { name = "seqgen", editable = "packages/apps/seqgen" },
     { name = "simule", editable = "packages/libs/simule" },
@@ -750,6 +753,11 @@ requires-dist = [
     { name = "dnalib", editable = "packages/libs/dnalib" },
     { name = "simule", editable = "packages/libs/simule" },
 ]
+
+[[package]]
+name = "sdcssa"
+version = "0.1.0"
+source = { editable = "packages/libs/sdcssa" }
 
 [[package]]
 name = "seaborn"
