@@ -11,8 +11,22 @@ from numpy.typing import NDArray
 import numpy as np
 
 
+"""
 
-def delta_G_mp(scaf: List[str], scafs: NDArray, tiles: List[List[Tuple]], T: float) -> NDArray:
+    forward:
+        - bind
+        - replace
+
+    backward:
+        - unbind
+
+
+
+"""
+
+
+
+def delta_G_pos(scaf: List[str], scafs: NDArray, tiles: List[List[Tuple]], T: float) -> NDArray:
     E = np.zeros(scafs.shape, dtype = float)
 
     for i in range(scafs.shape[0]):
@@ -89,7 +103,7 @@ def main() -> None:
 
     for i in range(100000):
 
-        dG_pos = delta_G_mp(scaf, scafs, tiles, T)
+        dG_pos = delta_G_pos(scaf, scafs, tiles, T)
         dG_lr  = delta_G_lr(scafs, tiles, T)
 
         rate_a = rate_attach(tconc)
@@ -101,7 +115,7 @@ def main() -> None:
 
         r  = np.random.uniform(0, 1, 2)
 
-        dt = np.log(1 / r[0]) / prop_t
+        dt = -np.log(r[0]) / prop_t
 
         S = 0
         U = prop_t * r[1]
