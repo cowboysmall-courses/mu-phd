@@ -25,6 +25,11 @@ import numpy as np
 """
 
 
+# def calculate_pos()
+
+
+# def calculate_lr()
+
 
 def delta_G_pos(scaf: List[str], scafs: NDArray, tiles: List[List[Tuple]], T: float) -> NDArray:
     E = np.zeros(scafs.shape, dtype = float)
@@ -93,7 +98,8 @@ def main() -> None:
         [("CCTCTTCTCAGC", "CTGGCGGCGGCTCTGGTGGTGGTT", "GGGTAGTGTGGAGAGGTGGG", 3, 20000), ("TCTTTCCAAGCC", "CTGGCGGCGGCTCTGGTGGTGGTT", "------------", 3, 20000)]
     ]
 
-    scafs = np.zeros((conc, len(scaf) - 1), dtype = int)
+    # scafs = np.zeros((conc, len(scaf) - 1), dtype = int)
+    scafs = np.ones((conc, len(scaf) - 1), dtype = int)
 
     tconc = np.full((4, 2), 10000, dtype = int)
     tconc[0, 1] = 0
@@ -101,8 +107,9 @@ def main() -> None:
     # T = np.linspace()
     T = 273.15 + 80
     t = 0
+    u = 0
 
-    for i in range(100000):
+    for _ in range(10):
 
         dG_pos = delta_G_pos(scaf, scafs, tiles, T)
         dG_lr  = delta_G_lr(scafs, tiles, T)
@@ -114,9 +121,16 @@ def main() -> None:
         prop_2 = np.sum(np.sum(rate_d, axis = 1), axis = 0)
         prop_t = prop_1 + prop_2
 
+        print()
+        print(prop_1)
+        print()
+        print(prop_2)
+        print()
+
         r  = np.random.uniform(0, 1, 2)
 
         t += -np.log(r[0]) / prop_t
+        u += np.random.exponential(1 / prop_t)
 
         S = 0
         U = prop_t * r[1]
@@ -128,15 +142,11 @@ def main() -> None:
             # print(f"scaffold location: {s_loc}")
 
     print()
-    print(f"Tile Elapsed: {t}")
+    print(f"Time Elapsed: t = {t}, u = {u}")
     print()
     # print(rate_a)
     # print()
     # print(rate_d)
-    # print()
-    # print(prop_1)
-    # print()
-    # print(prop_2)
     # print()
     # print(r)
     # print()
