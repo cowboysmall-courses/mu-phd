@@ -95,11 +95,12 @@ def main() -> None:
 
     scafs = np.zeros((conc, len(scaf) - 1), dtype = int)
 
-    tconc = np.full((4, 2), 20000, dtype = int)
+    tconc = np.full((4, 2), 10000, dtype = int)
     tconc[0, 1] = 0
 
     # T = np.linspace()
     T = 273.15 + 80
+    t = 0
 
     for i in range(100000):
 
@@ -115,23 +116,20 @@ def main() -> None:
 
         r  = np.random.uniform(0, 1, 2)
 
-        dt = -np.log(r[0]) / prop_t
+        t += -np.log(r[0]) / prop_t
 
         S = 0
         U = prop_t * r[1]
         if U < prop_1:
             t_loc = find_tile_reaction(rate_a, U)
-            print(f"    tile location: {t_loc}")
+            # print(f"    tile location: {t_loc}")
         else:
             s_loc = find_scaffold_reaction(rate_d, U - prop_1)
-            print(f"scaffold location: {s_loc}")
+            # print(f"scaffold location: {s_loc}")
 
-
-
-
-    # print()
-    # print(tconc)
-    # print()
+    print()
+    print(f"Tile Elapsed: {t}")
+    print()
     # print(rate_a)
     # print()
     # print(rate_d)

@@ -35,7 +35,7 @@ def main() -> None:
 
         plot_full_results(data, "The Energy Distribution", "energy/offset", f"m13_7249_[5-3]_data02_{i:02d}_{t_st}", f"Free Energy - [5'-3'] - Data 02 - (Offset {i})")
 
-        print(f"\tposition {i:>2} completed...", end = "\r")
+        print(f"\tposition {i + 1:>2} completed...", end = "\r")
 
         snrg.extend(tnrg)
 

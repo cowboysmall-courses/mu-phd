@@ -80,7 +80,7 @@ class OneDSDCSimulation(DiscreteTimeSimulation):
             m += c[2] != reverse_complement(r[0])
             n += b[2] != reverse_complement(r[0])
 
-        if m < n:
+        if m <= n:
             # replace
             self._scaffolds[s, p] = t + 1
 

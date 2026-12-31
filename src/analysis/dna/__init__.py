@@ -112,7 +112,8 @@ def plot_full_results(energy: List[float], label: str, path:str, name: str, titl
     axes[1, 0].grid(True)
     axes[1, 0].set_title("Distribution")
     axes[1, 0].set_ylabel("Density")
-    axes[1, 0].hist(energy, bins = 15, label = "Density", density = True, color = "C2", **STYLE)
+    # axes[1, 0].hist(energy, bins = 15, label = "Density", density = True, color = "C2", **STYLE)
+    axes[1, 0].hist(energy, bins = int(max(energy) - min(energy) + 1), label = "Density", density = True, color = "C2", **STYLE)
     axes[1, 0].plot(x, y, label = "KDE", color = "C1")
     axes[1, 0].legend()
 
